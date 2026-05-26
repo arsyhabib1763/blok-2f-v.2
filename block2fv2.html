@@ -1,0 +1,1730 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MedStudy — Blok 2F: Imun, Mikrobiologi, Patologi & Farmakologi</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        bg: '#030C14',
+        surface: '#07101C',
+        surface2: '#0A1929',
+        cyan: '#06B6D4',
+        'cyan-dim': '#3A5A73',
+        'cyan-bright': '#7BA3C0',
+        text: '#E0F2FE',
+        'text-dim': '#7BA3C0',
+        success: '#10B981',
+        warning: '#F59E0B',
+        danger: '#EF4444',
+      },
+      fontFamily: {
+        sans: ['Inter', 'sans-serif'],
+        mono: ['JetBrains Mono', 'monospace'],
+        display: ['Playfair Display', 'serif'],
+      }
+    }
+  }
+}
+</script>
+<style>
+  * { border-color: rgba(6,182,212,0.15); }
+  body {
+    background: #030C14;
+    color: #E0F2FE;
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  .glass {
+    background: rgba(6,182,212,0.08);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(6,182,212,0.15);
+    box-shadow: 0 4px 24px rgba(0,0,0,0.4), 0 0 1px rgba(6,182,212,0.1);
+  }
+  .glass:hover {
+    background: rgba(6,182,212,0.14);
+    border-color: rgba(6,182,212,0.3);
+    box-shadow: 0 8px 40px rgba(0,0,0,0.5), 0 0 1px rgba(6,182,212,0.2);
+  }
+  .glass-strong {
+    background: rgba(7,16,28,0.9);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(6,182,212,0.2);
+  }
+  .nav-glow {
+    box-shadow: 0 2px 8px rgba(6,182,212,0.3);
+  }
+  .shimmer::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.04) 50%, transparent 60%);
+    background-size: 200% 100%;
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+  }
+  .shimmer:hover::after {
+    opacity: 1;
+    animation: shimmerMove 0.8s ease-out;
+  }
+  @keyframes shimmerMove {
+    0% { background-position: 100% 0; }
+    100% { background-position: -100% 0; }
+  }
+  .progress-bar {
+    background: linear-gradient(90deg, #06B6D4, #22d3ee);
+    box-shadow: 0 0 8px rgba(6,182,212,0.4);
+  }
+  .scrollbar-thin::-webkit-scrollbar { width: 6px; }
+  .scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
+  .scrollbar-thin::-webkit-scrollbar-thumb { background: rgba(6,182,212,0.3); border-radius: 3px; }
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover { background: rgba(6,182,212,0.5); }
+  .flip-card { perspective: 1000px; }
+  .flip-card-inner {
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-style: preserve-3d;
+  }
+  .flip-card.flipped .flip-card-inner { transform: rotateY(180deg); }
+  .flip-card-front, .flip-card-back {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+  .flip-card-back { transform: rotateY(180deg); }
+  .page { display: none; animation: fadeIn 0.25s ease-out; }
+  .page.active { display: block; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #06B6D4, #0891b2);
+    color: #030C14;
+    font-weight: 600;
+    transition: all 0.2s;
+  }
+  .btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 20px rgba(6,182,212,0.4);
+  }
+  .btn-primary:active { transform: scale(0.98); }
+  .btn-secondary {
+    background: rgba(6,182,212,0.1);
+    border: 1px solid rgba(6,182,212,0.3);
+    color: #E0F2FE;
+    transition: all 0.2s;
+  }
+  .btn-secondary:hover {
+    background: rgba(6,182,212,0.2);
+    border-color: rgba(6,182,212,0.5);
+  }
+  .option-btn {
+    transition: all 0.15s;
+    border: 1px solid rgba(6,182,212,0.2);
+  }
+  .option-btn:hover {
+    border-color: rgba(6,182,212,0.5);
+    background: rgba(6,182,212,0.1);
+  }
+  .option-btn.correct {
+    border-color: #10B981;
+    background: rgba(16,185,129,0.15);
+    color: #10B981;
+  }
+  .option-btn.wrong {
+    border-color: #EF4444;
+    background: rgba(239,68,68,0.15);
+    color: #EF4444;
+  }
+  .option-btn.disabled { pointer-events: none; opacity: 0.7; }
+  .explanation-box {
+    background: rgba(6,182,212,0.08);
+    border-left: 3px solid #06B6D4;
+  }
+  .streak-flame {
+    animation: flame 1.5s ease-in-out infinite;
+  }
+  @keyframes flame {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+  }
+  .timer-pulse {
+    animation: timerPulse 1s ease-in-out infinite;
+  }
+  @keyframes timerPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+  }
+  input::placeholder, textarea::placeholder {
+    color: #3A5A73;
+  }
+  .tab-active {
+    color: #E0F2FE;
+    border-bottom: 2px solid #06B6D4;
+    box-shadow: 0 2px 8px rgba(6,182,212,0.3);
+  }
+  .tab-inactive {
+    color: #7BA3C0;
+    border-bottom: 2px solid transparent;
+  }
+  .tab-inactive:hover {
+    color: #E0F2FE;
+    border-bottom-color: rgba(6,182,212,0.3);
+  }
+  .nav-btn {
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+</style>
+<base target="_blank">
+</head>
+<body class="min-h-screen">
+
+<!-- Top Navigation -->
+<nav class="fixed top-0 left-0 right-0 z-50 h-16 flex items-center justify-between px-6 lg:px-12" style="background:rgba(3,12,20,0.85); backdrop-filter:blur(16px); border-bottom:1px solid rgba(6,182,212,0.15);">
+  <button onclick="navigate('dashboard')" class="flex flex-col items-start text-left">
+    <span class="text-text font-semibold text-lg leading-tight tracking-tight">MedStudy</span>
+    <span class="text-cyan-dim text-[11px] font-medium tracking-[0.08em]">FKIK UNJA — Blok 2F</span>
+  </button>
+  <div class="hidden md:flex items-center gap-6">
+    <button onclick="navigate('dashboard')" id="nav-dashboard" class="relative text-[13px] font-medium py-2 transition-colors duration-200 text-text">
+      Beranda<span class="nav-underline absolute bottom-0 left-0 right-0 h-0.5 rounded-full bg-cyan nav-glow"></span>
+    </button>
+    <button onclick="navigate('materials')" id="nav-materials" class="relative text-[13px] font-medium py-2 transition-colors duration-200 text-text-dim hover:text-text">
+      Materi<span class="nav-underline absolute bottom-0 left-0 right-0 h-0.5 rounded-full bg-cyan opacity-0 hover:opacity-100 transition-opacity"></span>
+    </button>
+    <button onclick="navigate('flashcards')" id="nav-flashcards" class="relative text-[13px] font-medium py-2 transition-colors duration-200 text-text-dim hover:text-text">
+      Flashcard<span class="nav-underline absolute bottom-0 left-0 right-0 h-0.5 rounded-full bg-cyan opacity-0 hover:opacity-100 transition-opacity"></span>
+    </button>
+    <button onclick="navigate('quiz')" id="nav-quiz" class="relative text-[13px] font-medium py-2 transition-colors duration-200 text-text-dim hover:text-text">
+      Kuis<span class="nav-underline absolute bottom-0 left-0 right-0 h-0.5 rounded-full bg-cyan opacity-0 hover:opacity-100 transition-opacity"></span>
+    </button>
+    <button onclick="navigate('exam')" id="nav-exam" class="relative text-[13px] font-medium py-2 transition-colors duration-200 text-text-dim hover:text-text">
+      Ujian<span class="nav-underline absolute bottom-0 left-0 right-0 h-0.5 rounded-full bg-cyan opacity-0 hover:opacity-100 transition-opacity"></span>
+    </button>
+  </div>
+  <div class="flex items-center gap-2">
+    <button onclick="navigate('settings')" class="w-9 h-9 rounded-full flex items-center justify-center transition-all duration-200 bg-cyan/10 border border-cyan/20 hover:border-cyan">
+      <svg class="w-[18px] h-[18px] text-text-dim hover:text-cyan transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v6m0 6v6m4.22-10.22l4.24-4.24M6.34 17.66l-4.24 4.24M23 12h-6m-6 0H1m20.24 4.24l-4.24-4.24M6.34 6.34L2.1 2.1"/></svg>
+    </button>
+    <button onclick="navigate('help')" class="w-9 h-9 rounded-full flex items-center justify-center transition-all duration-200 bg-cyan/10 border border-cyan/20 hover:border-cyan">
+      <svg class="w-[18px] h-[18px] text-text-dim hover:text-cyan transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Bottom Nav -->
+<div class="md:hidden fixed bottom-0 left-0 right-0 z-50 h-14 flex items-center justify-around px-2" style="background:rgba(3,12,20,0.95); backdrop-filter:blur(16px); border-top:1px solid rgba(6,182,212,0.15);">
+  <button onclick="navigate('dashboard')" class="flex flex-col items-center gap-0.5 text-[10px] text-text-dim hover:text-cyan transition-colors">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    Beranda
+  </button>
+  <button onclick="navigate('materials')" class="flex flex-col items-center gap-0.5 text-[10px] text-text-dim hover:text-cyan transition-colors">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+    Materi
+  </button>
+  <button onclick="navigate('flashcards')" class="flex flex-col items-center gap-0.5 text-[10px] text-text-dim hover:text-cyan transition-colors">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+    Flashcard
+  </button>
+  <button onclick="navigate('quiz')" class="flex flex-col items-center gap-0.5 text-[10px] text-text-dim hover:text-cyan transition-colors">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+    Kuis
+  </button>
+  <button onclick="navigate('exam')" class="flex flex-col items-center gap-0.5 text-[10px] text-text-dim hover:text-cyan transition-colors">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+    Ujian
+  </button>
+</div>
+
+<main class="pt-16 pb-16 md:pb-0 min-h-screen">
+
+<!-- DASHBOARD -->
+<section id="page-dashboard" class="page active px-6 lg:px-12 py-8 max-w-7xl mx-auto">
+  <div class="mb-8">
+    <h1 class="font-display text-3xl md:text-4xl text-text mb-2">Selamat Datang Kembali</h1>
+    <p class="text-text-dim text-sm">Semester 2 • FKIK UNJA • Blok 2F: Imunologi, Mikrobiologi, Patologi & Farmakologi</p>
+  </div>
+
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+    <div class="glass rounded-xl p-5 relative overflow-hidden shimmer">
+      <div class="flex items-center gap-3 mb-2">
+        <div class="w-8 h-8 rounded-lg bg-cyan/20 flex items-center justify-center">
+          <svg class="w-4 h-4 text-cyan" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"/></svg>
+        </div>
+        <span class="text-text-dim text-xs font-medium">Streak Belajar</span>
+      </div>
+      <div class="text-2xl font-bold text-text" id="dash-streak">3 hari</div>
+    </div>
+    <div class="glass rounded-xl p-5 relative overflow-hidden shimmer">
+      <div class="flex items-center gap-3 mb-2">
+        <div class="w-8 h-8 rounded-lg bg-success/20 flex items-center justify-center">
+          <svg class="w-4 h-4 text-success" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+        </div>
+        <span class="text-text-dim text-xs font-medium">Jawaban Benar</span>
+      </div>
+      <div class="text-2xl font-bold text-text" id="dash-correct">0 soal</div>
+    </div>
+    <div class="glass rounded-xl p-5 relative overflow-hidden shimmer">
+      <div class="flex items-center gap-3 mb-2">
+        <div class="w-8 h-8 rounded-lg bg-warning/20 flex items-center justify-center">
+          <svg class="w-4 h-4 text-warning" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <span class="text-text-dim text-xs font-medium">Waktu Fokus</span>
+      </div>
+      <div class="text-2xl font-bold text-text" id="dash-focus">0 menit</div>
+    </div>
+    <div class="glass rounded-xl p-5 relative overflow-hidden shimmer cursor-pointer" onclick="navigate('materials')">
+      <div class="flex items-center gap-3 mb-2">
+        <div class="w-8 h-8 rounded-lg bg-cyan/20 flex items-center justify-center">
+          <svg class="w-4 h-4 text-cyan" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        </div>
+        <span class="text-text-dim text-xs font-medium">Progress Materi</span>
+      </div>
+      <div class="text-2xl font-bold text-text" id="dash-progress">0/7</div>
+    </div>
+  </div>
+
+  <div class="grid lg:grid-cols-3 gap-6">
+    <div class="lg:col-span-2 space-y-6">
+      <div class="glass rounded-xl p-6">
+        <h2 class="text-lg font-semibold text-text mb-4 flex items-center gap-2">
+          <svg class="w-5 h-5 text-cyan" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          Aksi Cepat
+        </h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+          <button onclick="navigate('materials')" class="glass rounded-lg p-4 text-center hover:border-cyan/50 transition-all group">
+            <div class="w-10 h-10 rounded-lg bg-cyan/20 flex items-center justify-center mx-auto mb-2 group-hover:scale-110 transition-transform">
+              <svg class="w-5 h-5 text-cyan" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            </div>
+            <span class="text-xs text-text-dim">Baca Materi</span>
+          </button>
+          <button onclick="navigate('quiz')" class="glass rounded-lg p-4 text-center hover:border-cyan/50 transition-all group">
+            <div class="w-10 h-10 rounded-lg bg-success/20 flex items-center justify-center mx-auto mb-2 group-hover:scale-110 transition-transform">
+              <svg class="w-5 h-5 text-success" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            </div>
+            <span class="text-xs text-text-dim">Kerjakan Kuis</span>
+          </button>
+          <button onclick="navigate('flashcards')" class="glass rounded-lg p-4 text-center hover:border-cyan/50 transition-all group">
+            <div class="w-10 h-10 rounded-lg bg-warning/20 flex items-center justify-center mx-auto mb-2 group-hover:scale-110 transition-transform">
+              <svg class="w-5 h-5 text-warning" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </div>
+            <span class="text-xs text-text-dim">Flashcard</span>
+          </button>
+          <button onclick="startPomodoro()" class="glass rounded-lg p-4 text-center hover:border-cyan/50 transition-all group">
+            <div class="w-10 h-10 rounded-lg bg-danger/20 flex items-center justify-center mx-auto mb-2 group-hover:scale-110 transition-transform">
+              <svg class="w-5 h-5 text-danger" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <span class="text-xs text-text-dim">Pomodoro</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="glass rounded-xl p-6">
+        <h2 class="text-lg font-semibold text-text mb-4 flex items-center gap-2">
+          <svg class="w-5 h-5 text-cyan" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          Aktivitas Terbaru
+        </h2>
+        <div id="activity-list" class="space-y-3"></div>
+      </div>
+    </div>
+
+    <div class="space-y-6">
+      <div class="glass rounded-xl p-6 text-center">
+        <h3 class="text-sm font-medium text-text-dim mb-3">Pomodoro Timer</h3>
+        <div class="text-4xl font-mono font-bold text-cyan mb-4 timer-pulse" id="pomodoro-display">25:00</div>
+        <div class="flex gap-2 justify-center">
+          <button onclick="togglePomodoro()" id="pomodoro-btn" class="btn-primary px-4 py-2 rounded-lg text-sm">Mulai</button>
+          <button onclick="resetPomodoro()" class="px-4 py-2 rounded-lg text-sm border border-cyan/30 text-text-dim hover:bg-cyan/10 transition-colors">Reset</button>
+        </div>
+      </div>
+
+      <div class="glass rounded-xl p-6">
+        <h3 class="text-sm font-medium text-text-dim mb-4">Progress Materi</h3>
+        <div id="progress-list" class="space-y-3"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MATERIALS -->
+<section id="page-materials" class="page px-6 lg:px-12 py-8 max-w-7xl mx-auto">
+  <div class="mb-6">
+    <h1 class="font-display text-3xl text-text mb-2">Daftar Materi</h1>
+    <p class="text-text-dim text-sm">Pilih materi untuk memulai pembelajaran</p>
+  </div>
+  <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4" id="materials-grid"></div>
+</section>
+
+<!-- MATERIAL DETAIL -->
+<section id="page-material-detail" class="page px-6 lg:px-12 py-8 max-w-5xl mx-auto">
+  <button onclick="navigate('materials')" class="flex items-center gap-2 text-text-dim hover:text-cyan transition-colors mb-6 text-sm">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 12H5m7 7l-7-7 7-7"/></svg>
+    Kembali ke Materi
+  </button>
+  <div id="material-content"></div>
+  <div class="glass rounded-xl p-6 mt-6">
+    <h3 class="text-lg font-semibold text-text mb-3 flex items-center gap-2">
+      <svg class="w-5 h-5 text-cyan" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+      Catatan Pribadi
+    </h3>
+    <textarea id="note-textarea" class="w-full h-32 bg-surface rounded-lg border border-cyan/20 p-4 text-sm text-text resize-none focus:border-cyan focus:outline-none transition-colors" placeholder="Tulis catatanmu di sini..."></textarea>
+    <div class="flex justify-end mt-3">
+      <button onclick="saveNote()" class="btn-primary px-5 py-2 rounded-lg text-sm">Simpan Catatan</button>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ LIST -->
+<section id="page-quiz" class="page px-6 lg:px-12 py-8 max-w-5xl mx-auto">
+  <div class="mb-6">
+    <h1 class="font-display text-3xl text-text mb-2">Kuis Interaktif</h1>
+    <p class="text-text-dim text-sm">Uji pemahamanmu dengan kuis per materi. Setiap soal dilengkapi penjelasan.</p>
+  </div>
+  <div class="grid md:grid-cols-2 gap-4" id="quiz-list"></div>
+</section>
+
+<!-- QUIZ RUN -->
+<section id="page-quiz-run" class="page px-6 lg:px-12 py-8 max-w-3xl mx-auto">
+  <div class="glass rounded-xl p-6 md:p-8">
+    <div class="flex items-center justify-between mb-6">
+      <button onclick="navigate('quiz')" class="flex items-center gap-2 text-text-dim hover:text-cyan transition-colors text-sm">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 12H5m7 7l-7-7 7-7"/></svg>
+        Kembali
+      </button>
+      <div class="text-sm text-text-dim">Soal <span id="quiz-current" class="text-cyan font-semibold">1</span> / <span id="quiz-total">10</span></div>
+    </div>
+    <div class="w-full h-1 bg-surface rounded-full mb-6 overflow-hidden">
+      <div id="quiz-progress-bar" class="h-full progress-bar rounded-full transition-all duration-300" style="width: 0%"></div>
+    </div>
+    <div id="quiz-question-container"></div>
+    <div id="quiz-explanation" class="hidden mt-4 p-4 rounded-lg explanation-box text-sm text-text-dim"></div>
+    <div class="flex items-center justify-between mt-6 pt-4 border-t border-cyan/10">
+      <button onclick="prevQuizQuestion()" id="quiz-prev-btn" class="nav-btn btn-secondary opacity-50 cursor-not-allowed" disabled>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+        Sebelumnya
+      </button>
+      <button onclick="nextQuizQuestion()" id="quiz-next-btn" class="nav-btn btn-primary opacity-50 cursor-not-allowed" disabled>
+        Selanjutnya
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+      <button onclick="finishQuizEarly()" id="quiz-finish-btn" class="nav-btn btn-primary hidden">
+        Selesai
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ RESULT -->
+<section id="page-quiz-result" class="page px-6 lg:px-12 py-8 max-w-2xl mx-auto text-center">
+  <div class="glass rounded-xl p-8 md:p-12">
+    <div class="w-20 h-20 rounded-full bg-cyan/20 flex items-center justify-center mx-auto mb-6">
+      <svg class="w-10 h-10 text-cyan" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+    </div>
+    <h2 class="font-display text-3xl text-text mb-2">Kuis Selesai!</h2>
+    <p class="text-text-dim mb-6">Berikut hasil pengerjaan kuismu</p>
+    <div class="text-5xl font-bold text-cyan mb-2" id="result-score">0/0</div>
+    <div class="text-lg text-text-dim mb-8" id="result-percentage">0% benar</div>
+    <div class="flex gap-3 justify-center">
+      <button onclick="navigate('quiz')" class="px-6 py-2.5 rounded-lg border border-cyan/30 text-text hover:bg-cyan/10 transition-colors">Kuis Lain</button>
+      <button onclick="retryQuiz()" class="btn-primary px-6 py-2.5 rounded-lg">Ulangi Kuis</button>
+    </div>
+  </div>
+</section>
+
+<!-- EXAM -->
+<section id="page-exam" class="page px-6 lg:px-12 py-8 max-w-5xl mx-auto">
+  <div class="mb-6">
+    <h1 class="font-display text-3xl text-text mb-2">Simulasi Ujian</h1>
+    <p class="text-text-dim text-sm">Latihan ujian komprehensif dengan timer dan penjelasan otomatis per soal</p>
+  </div>
+  <div class="grid md:grid-cols-2 gap-4" id="exam-list"></div>
+</section>
+
+<!-- EXAM RUN -->
+<section id="page-exam-run" class="page px-6 lg:px-12 py-8 max-w-4xl mx-auto">
+  <div class="glass rounded-xl p-6 md:p-8">
+    <div class="flex items-center justify-between mb-6 flex-wrap gap-3">
+      <button onclick="navigate('exam')" class="flex items-center gap-2 text-text-dim hover:text-cyan transition-colors text-sm">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 12H5m7 7l-7-7 7-7"/></svg>
+        Kembali
+      </button>
+      <div class="flex items-center gap-4">
+        <div class="text-sm text-text-dim">Sisa Waktu: <span id="exam-timer" class="text-cyan font-mono font-semibold">60:00</span></div>
+        <div class="text-sm text-text-dim">Soal <span id="exam-current" class="text-cyan font-semibold">1</span> / <span id="exam-total">30</span></div>
+      </div>
+    </div>
+    <div class="w-full h-1 bg-surface rounded-full mb-6 overflow-hidden">
+      <div id="exam-progress-bar" class="h-full progress-bar rounded-full transition-all duration-300" style="width: 0%"></div>
+    </div>
+    <div id="exam-question-container"></div>
+    <div id="exam-explanation" class="hidden mt-4 p-4 rounded-lg explanation-box text-sm text-text-dim"></div>
+    <div class="flex items-center justify-between mt-6 pt-4 border-t border-cyan/10">
+      <button onclick="prevExamQuestion()" id="exam-prev-btn" class="nav-btn btn-secondary opacity-50 cursor-not-allowed" disabled>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+        Sebelumnya
+      </button>
+      <button onclick="nextExamQuestion()" id="exam-next-btn" class="nav-btn btn-primary opacity-50 cursor-not-allowed" disabled>
+        Selanjutnya
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+      <button onclick="finishExamEarly()" id="exam-finish-btn" class="nav-btn btn-primary hidden">
+        Selesai
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- EXAM RESULT -->
+<section id="page-exam-result" class="page px-6 lg:px-12 py-8 max-w-2xl mx-auto text-center">
+  <div class="glass rounded-xl p-8 md:p-12">
+    <div class="w-20 h-20 rounded-full bg-cyan/20 flex items-center justify-center mx-auto mb-6">
+      <svg class="w-10 h-10 text-cyan" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+    </div>
+    <h2 class="font-display text-3xl text-text mb-2">Ujian Selesai!</h2>
+    <p class="text-text-dim mb-6">Hasil simulasi ujianmu</p>
+    <div class="text-5xl font-bold text-cyan mb-2" id="exam-result-score">0/0</div>
+    <div class="text-lg text-text-dim mb-2" id="exam-result-percentage">0% benar</div>
+    <div class="text-sm text-text-dim mb-8" id="exam-result-time">Waktu: 0 menit</div>
+    <div class="flex gap-3 justify-center">
+      <button onclick="navigate('exam')" class="px-6 py-2.5 rounded-lg border border-cyan/30 text-text hover:bg-cyan/10 transition-colors">Ujian Lain</button>
+      <button onclick="retryExam()" class="btn-primary px-6 py-2.5 rounded-lg">Ulangi Ujian</button>
+    </div>
+  </div>
+</section>
+
+<!-- FLASHCARDS -->
+<section id="page-flashcards" class="page px-6 lg:px-12 py-8 max-w-5xl mx-auto">
+  <div class="mb-6">
+    <h1 class="font-display text-3xl text-text mb-2">Flashcard</h1>
+    <p class="text-text-dim text-sm">Pelajari konsep penting dengan kartu interaktif</p>
+  </div>
+  <div class="mb-6 flex gap-2 flex-wrap" id="flashcard-filters">
+    <button onclick="filterFlashcards('all')" class="px-4 py-1.5 rounded-full text-sm border border-cyan/30 bg-cyan/20 text-text">Semua</button>
+    <button onclick="filterFlashcards('imun')" class="px-4 py-1.5 rounded-full text-sm border border-cyan/20 text-text-dim hover:bg-cyan/10 transition-colors">Imunologi</button>
+    <button onclick="filterFlashcards('mikro')" class="px-4 py-1.5 rounded-full text-sm border border-cyan/20 text-text-dim hover:bg-cyan/10 transition-colors">Mikrobiologi</button>
+    <button onclick="filterFlashcards('pato')" class="px-4 py-1.5 rounded-full text-sm border border-cyan/20 text-text-dim hover:bg-cyan/10 transition-colors">Patologi</button>
+    <button onclick="filterFlashcards('farmako')" class="px-4 py-1.5 rounded-full text-sm border border-cyan/20 text-text-dim hover:bg-cyan/10 transition-colors">Farmakologi</button>
+  </div>
+  <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4" id="flashcards-grid"></div>
+</section>
+
+<!-- SETTINGS -->
+<section id="page-settings" class="page px-6 lg:px-12 py-8 max-w-2xl mx-auto">
+  <div class="mb-6">
+    <h1 class="font-display text-3xl text-text mb-2">Pengaturan</h1>
+    <p class="text-text-dim text-sm">Kelola data dan preferensi aplikasi</p>
+  </div>
+  <div class="glass rounded-xl p-6 space-y-6">
+    <div class="flex items-center justify-between">
+      <div>
+        <h3 class="text-text font-medium">Reset Data</h3>
+        <p class="text-text-dim text-sm">Hapus semua progress, catatan, dan riwayat</p>
+      </div>
+      <button onclick="resetData()" class="px-4 py-2 rounded-lg border border-danger/40 text-danger hover:bg-danger/10 transition-colors text-sm">Reset</button>
+    </div>
+    <div class="h-px bg-cyan/10"></div>
+    <div class="flex items-center justify-between">
+      <div>
+        <h3 class="text-text font-medium">Tentang MedStudy</h3>
+        <p class="text-text-dim text-sm">Versi 2.1 • FKIK UNJA • Blok 2F</p>
+      </div>
+    </div>
+    <div class="h-px bg-cyan/10"></div>
+    <div>
+      <h3 class="text-text font-medium mb-2">Statistik Data</h3>
+      <div class="grid grid-cols-2 gap-3 text-sm">
+        <div class="glass rounded-lg p-3">
+          <div class="text-text-dim text-xs">Total Materi</div>
+          <div class="text-text font-semibold" id="settings-materials">7</div>
+        </div>
+        <div class="glass rounded-lg p-3">
+          <div class="text-text-dim text-xs">Total Kuis</div>
+          <div class="text-text font-semibold" id="settings-quizzes">7</div>
+        </div>
+        <div class="glass rounded-lg p-3">
+          <div class="text-text-dim text-xs">Total Flashcard</div>
+          <div class="text-text font-semibold" id="settings-flashcount">0</div>
+        </div>
+        <div class="glass rounded-lg p-3">
+          <div class="text-text-dim text-xs">Total Soal Ujian</div>
+          <div class="text-text font-semibold">60</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HELP -->
+<section id="page-help" class="page px-6 lg:px-12 py-8 max-w-3xl mx-auto">
+  <div class="mb-6">
+    <h1 class="font-display text-3xl text-text mb-2">Panduan Pengguna</h1>
+    <p class="text-text-dim text-sm">Cara menggunakan MedStudy</p>
+  </div>
+  <div class="glass rounded-xl p-6 space-y-4">
+    <div>
+      <h3 class="text-text font-medium mb-1">📖 Materi</h3>
+      <p class="text-text-dim text-sm">Baca materi pembelajaran lengkap dengan gambaran konsep. Setiap materi memiliki catatan pribadi yang tersimpan otomatis.</p>
+    </div>
+    <div class="h-px bg-cyan/10"></div>
+    <div>
+      <h3 class="text-text font-medium mb-1">📝 Kuis</h3>
+      <p class="text-text-dim text-sm">Uji pemahaman dengan soal pilihan ganda. Setiap jawaban dilengkapi penjelasan detail. Gunakan tombol Sebelumnya/Selanjutnya untuk navigasi.</p>
+    </div>
+    <div class="h-px bg-cyan/10"></div>
+    <div>
+      <h3 class="text-text font-medium mb-1">🎴 Flashcard</h3>
+      <p class="text-text-dim text-sm">Klik kartu untuk membaliknya. Gunakan untuk menghafal definisi dan konsep penting.</p>
+    </div>
+    <div class="h-px bg-cyan/10"></div>
+    <div>
+      <h3 class="text-text font-medium mb-1">⏱️ Pomodoro</h3>
+      <p class="text-text-dim text-sm">Gunakan timer 25 menit untuk sesi fokus belajar. Waktu fokus akan tercatat di statistik.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+// ===================== DATA =====================
+
+const materialsData = [
+  {
+    id: "imun-1",
+    title: "Imunologi 1 — Dasar Sistem Imun & Respon Imun",
+    category: "imun",
+    description: "Konsep imunitas, karakteristik sistem imun, sel-sel efektor, respon imun alami vs adaptif, antigen, dan mekanisme seluler-humoral.",
+    content: `
+      <h2 class="text-xl font-semibold text-text mb-3">Konsep Dasar Imunitas</h2>
+      <p class="text-text-dim leading-relaxed mb-4">Imunitas adalah kemampuan sistem imun memberikan respon terhadap patogen tertentu sehingga mencegah atau menghentikan penyakit. Karakteristik sistem imun: (1) ada yang sudah ada secara alami, (2) dapat terbentuk secara adaptif, (3) bersifat protektif sepanjang hidup (memori), (4) dapat dimanipulasi, (5) respon mencakup inflamasi, (6) bisa menyeluruh maupun spesifik.</p>
+      <h3 class="text-lg font-medium text-cyan mb-2">Sel & Zat yang Terlibat</h3>
+      <ul class="list-disc list-inside text-text-dim space-y-1 mb-4 ml-2">
+        <li><strong class="text-text">Sel fagosit:</strong> makrofag, sel dendritik, monosit.</li>
+        <li><strong class="text-text">Leukosit:</strong> eosinofil, basofil, neutrofil, sel mast.</li>
+        <li><strong class="text-text">Limfosit:</strong> sel T (maturasi di timus) dan sel B (maturasi di sumsum tulang/limfonodus).</li>
+        <li><strong class="text-text">Zat terlibat:</strong> antibodi, sitokin pro-inflamasi, histamin, zat toksik (derivat oksigen, nitrogen oksida, peptida antimikrobial).</li>
+      </ul>
+      <h3 class="text-lg font-medium text-cyan mb-2">Respon Imun vs Patogen</h3>
+      <p class="text-text-dim leading-relaxed mb-4">Terjadi 3 proses setelah infeksi:</p>
+      <ol class="list-decimal list-inside text-text-dim space-y-1 mb-4 ml-2">
+        <li><strong class="text-text">Imunitas alami (0–4 jam):</strong> patogen dikenali dan dimusnahkan oleh makrofag.</li>
+        <li><strong class="text-text">Imunitas awal (4–96 jam):</strong> rekrutmen & aktivasi sel efektor, terkirimnya sitokin (interleukin).</li>
+        <li><strong class="text-text">Imunitas adaptif (&gt;96 jam):</strong> antigen dibawa ke organ limfoid, sel limfosit naif menjadi matur dan diferensiasi sesuai kebutuhan.</li>
+      </ol>
+      <h3 class="text-lg font-medium text-cyan mb-2">Antigen</h3>
+      <p class="text-text-dim leading-relaxed mb-4">Substansi asing yang mencetuskan respon imun. Sifat: berat molekul besar, umumnya protein/polisakarida, dapat terikat antibodi pada bagian "epitop". Mikroba bersifat antigenik karena mengandung banyak antigen.</p>
+      <h3 class="text-lg font-medium text-cyan mb-2">Respon Imun Alami</h3>
+      <p class="text-text-dim leading-relaxed mb-4">Mikroba bertemu makrofag → fagositosis → antigen-presenting cell (APC). Presentasi dibantu MHC kelas I (semua sel bernukleus) dan kelas II (sel imun). APC + T-helper = diferensiasi sel T naif menjadi T-helper, T-regulator, NK, memory. Hasil: chemokines, chemotaxis, inflamasi, proliferasi, diferensiasi, dan terbentuknya pus.</p>
+      <h3 class="text-lg font-medium text-cyan mb-2">Respon Humoral (Sel B)</h3>
+      <p class="text-text-dim leading-relaxed mb-4">Melibatkan antibodi dari sel plasma. Tiap sel B membentuk imunoglobulin (Ig) dengan heavy chain dan light chain. IgG tersebar di serum/limfe. Sel B berperan sebagai APC, teraktivasi oleh sel T untuk membelah dan membuat antibodi lebih banyak. Terbentuk memory-B cell sebagai dasar vaksinasi.</p>
+      <h3 class="text-lg font-medium text-cyan mb-2">Respon Seluler (Sel T)</h3>
+      <p class="text-text-dim leading-relaxed mb-4">Sel T tidak bisa langsung mengenali "native antigen". Fungsi: mengenali antigen setelah diproses APC, memusnahkannya, mengaktifkan sel B, dan membentuk memory cells. CD8 (cytotoxic T) berikatan dengan sel terinfeksi MHC I → killer cell. CD4 (helper T) + MHC II → mengeluarkan sitokin untuk stimulasi limfosit lain.</p>
+      <h3 class="text-lg font-medium text-cyan mb-2">Hipersensitivitas & Abnormalitas</h3>
+      <ul class="list-disc list-inside text-text-dim space-y-1 mb-4 ml-2">
+        <li><strong class="text-text">Alergi:</strong> substansi normal dianggap antigen (allergen). Memory cell mengaktifkan sel B → IgE → sel mast melepaskan histamin. Kadar tinggi = anafilaksis.</li>
+        <li><strong class="text-text">Imunodefisiensi:</strong> melibatkan sel B (infeksi bakteri rekuren) atau sel T (infeksi parasit/virus, HIV menurunkan CD4+).</li>
+        <li><strong class="text-text">Autoimun:</strong> respon imun terhadap zat tubuh sendiri. Faktor genetik, alel MHC abnormal, lebih sering pada wanita.</li>
+      </ul>
+    `
+  },
+  {
+    id: "imun-2",
+    title: "Imunologi 2 — Limfadenopati Non Neoplastik",
+    category: "imun",
+    description: "Definisi, etiologi, histologi KGB, pola reaktif, granulomatous lymphadenitis, dan approach diagnostik limfadenopati.",
+    content: `
+      <h2 class="text-xl font-semibold text-text mb-3">Limfadenopati Non Neoplastik</h2>
+      <p class="text-text-dim leading-relaxed mb-4">Limfadenopati = pembesaran KGB nonspecific. Lymphadenitis = pembesaran KGB karena inflamasi. Penyebab: infeksi (bakterial, viral, fungal), autoimun, malignancy. Localized (~75% di head and neck) vs Generalized (≥2 non-contiguous regions → penyakit sistemik).</p>
+      <h3 class="text-lg font-medium text-cyan mb-2">Approach Diagnostik</h3>
+      <ul class="list-disc list-inside text-text-dim space-y-1 mb-4 ml-2">
+        <li><strong class="text-text">Patient context:</strong> umur, time course (akut vs kronik/progresif).</li>
+        <li><strong class="text-text">Node characteristics:</strong> ukuran (cervical/axillary &lt;1 cm, inguinal &lt;1.5 cm), lokasi, konsistensi (soft/mobile vs hard/fixed), nyeri, distribusi.</li>
+        <li><strong class="text-text">Overlying skin:</strong> redness, ulceration, fixation.</li>
+        <li><strong class="text-text">Systemic symptoms:</strong> fever, weight loss, night sweats (B symptoms).</li>
+      </ul>
+      <h3 class="text-lg font-medium text-cyan mb-2">Histologi KGB Normal & Variasi</h3>
+      <p class="text-text-dim leading-relaxed mb-4">KGB terdiri dari korteks (folikel B) dan medulla (cord medullary). Paracortex adalah zona T-cell. Folikel primer (tanpa immune stimulation) vs sekunder (dengan germinal center bila ada stimulation).</p>
+      <h3 class="text-lg font-medium text-cyan mb-2">Pola-Pola Reaktif (Hyperplasia)</h3>
+      <ul class="list-disc list-inside text-text-dim space-y-1 mb-4 ml-2">
+        <li><strong class="text-text">Follicular hyperplasia:</strong> paling umum, akibat B-cell activation. Mikroskopis: activated B cells, tingible-body macrophages → "starry-sky". DD: follicular lymphoma.</li>
+        <li><strong class="text-text">Paracortical hyperplasia:</strong> zona T-cell, activated T cells → immunoblasts. Penyebab: EBV, post-vaccination, drug reactions. Bentuk khusus: dermatopathic lymphadenopathy (penyakit kulit kronis).</li>
+        <li><strong class="text-text">Sinus histiocytosis:</strong> sinus dilated penuh makrofag. Tumor-related drainage response. Rosai-Dorfman disease (SHML): massive cervical lymphadenopathy, emperipolesis.</li>
+        <li><strong class="text-text">Diffuse hyperplasia:</strong> effacement architecture, mixed lymphoid population. Viral infections, drug reactions.</li>
+        <li><strong class="text-text">Mixed pattern:</strong> kombinasi beberapa pola. Chronic inflammatory, autoimmune.</li>
+      </ul>
+      <h3 class="text-lg font-medium text-cyan mb-2">Nonspecific & Granulomatous Lymphadenitis</h3>
+      <p class="text-text-dim leading-relaxed mb-4"><strong>Acute nonspecific:</strong> neutrophilic infiltrate, vascular dilation, capsular edema. Severe → necrosis/abscess (suppurative). <strong>Chronic nonspecific:</strong> reactive hyperplasia patterns, increased plasma cells, variable fibrosis.</p>
+      <p class="text-text-dim leading-relaxed mb-4"><strong>Granulomatous:</strong> collections activated macrophages + T lymphocytes ± central necrosis. Etiologi: infections (TB, fungal), immune-mediated (sarcoidosis), foreign body. TB → caseous necrosis + Langhans giant cells. Toxoplasmosis: trias follicular hyperplasia + ill-defined granulomas + marginal zone B-cell hyperplasia.</p>
+      <h3 class="text-lg font-medium text-cyan mb-2">Kapan Biopsi?</h3>
+      <p class="text-text-dim leading-relaxed mb-4">Banyak yang menyarankan biopsi bila node tidak mengecil setelah 4–6 minggu atau belum normal dalam 8–12 minggu. Node lama tidak selalu malignant kecuali Hodgkin. FNAB atau biopsy eksisional untuk diagnosis pasti.</p>
+    `
+  },
+  {
+    id: "mikro-1",
+    title: "Mikrobiologi — Diagnostik Mikrobiologi Klinik",
+    category: "mikro",
+    description: "Prinsip pemeriksaan, pengambilan sampel, teknik kultur, pewarnaan, dan interpretasi hasil laboratorium mikrobiologi.",
+    content: `
+      <h2 class="text-xl font-semibold text-text mb-3">Diagnostik Mikrobiologi Klinik</h2>
+      <p class="text-text-dim leading-relaxed mb-4">Penyakit infeksi disebabkan mikroorganisme patogen di dalam tubuh dengan gejala demam, nyeri otot, kelelahan, peradangan. Patogen: bakteri, virus, jamur, parasit. Faktor: port d'entrée, organ tropism, virulensi, status imunologi.</p>
+      <h3 class="text-lg font-medium text-cyan mb-2">Prinsip Dasar Pemeriksaan</h3>
+      <ul class="list-disc list-inside text-text-dim space-y-1 mb-4 ml-2">
+        <li><strong class="text-text">Kualitas hasil tergantung kualitas sampel.</strong></li>
+        <li><strong class="text-text">Identifikasi mikroorganisme</strong> yang diduga patogen dan penentuan kerentanan obat.</li>
+        <li><strong class="text-text">Spesimen baik:</strong> diambil sebelum antibiotik, lokasi representative, volume cukup, wadah steril bebas bocor.</li>
+      </ul>
+      <h3 class="text-lg font-medium text-cyan mb-2">Langkah Pemeriksaan</h3>
+      <ol class="list-decimal list-inside text-text-dim space-y-1 mb-4 ml-2">
+        <li>Mengumpulkan sampel jaringan/cairan</li>
+        <li>Pemeriksaan langsung spesimen (Gram, tahan asam, KOH, lapangan gelap)</li>
+        <li>Kultur mikroba (isolasi primer & identifikasi)</li>
+        <li>Tes biokimia & pemeriksaan genetik</li>
+        <li>Uji imuno & serologi</li>
+        <li>Uji kerentanan antimikroba</li>
+      </ol>
+      <h3 class="text-lg font-medium text-cyan mb-2">Bahan Pemeriksaan & Pengambilan</h3>
+      <ul class="list-disc list-inside text-text-dim space-y-1 mb-4 ml-2">
+        <li><strong class="text-text">Bagian tertutup:</strong> darah, cairan eksudat body cavity, pus abses, urine pungsi suprapubic, CSF.</li>
+        <li><strong class="text-text">Bagian terbuka:</strong> usapan hidung, tenggorok, mata, telinga, luka, sekret urethra, urine porsi tengah.</li>
+        <li><strong class="text-text">Darah:</strong> antisepsis kulit (alkohol 70% + povidone iodine 10%), perbandingan darah:media 1:10, anak 1–5 ml, dewasa 10–20 ml. Sistem transport anaerob (thioglikolat) untuk kultur anaerob.</li>
+        <li><strong class="text-text">Urine:</strong> midstream (wanita: cuci tangan, bersihkan meatus, buka labia, tampung porsi tengah; pria: tarik foreskin). Urine kateter: klem distal ~5 cm dari port, tunggu 30–60 menit, punksi aseptis. Punksi suprapubic: gold standard, kandung kemih harus penuh.</li>
+        <li><strong class="text-text">Tinja:</strong> fase akut diare, sebelum antimikroba, minimal 5 g, masukkan ke medium transport Cary-Blair. Simpan 4°C maksimal 24 jam.</li>
+        <li><strong class="text-text">Luka/abses:</strong> luka terbuka: dekontaminasi, buat hapusan dari dasar & tepi luka. Abses tertutup: aspirasi dengan spuit steril, ambil eksudat dari dasar & dinding abses, masukkan media transport anaerob & aerob. Jangan swab untuk anaerob.</li>
+        <li><strong class="text-text">CSF:</strong> sangat aseptis, minimal 1 ml, tidak boleh disimpan di lemari es, harus cepat diperiksa.</li>
+        <li><strong class="text-text">Jaringan biopsi:</strong> aseptis, masukkan media cair (BHI broth untuk aerob, Middlebrook 7H9 untuk TB). Dilarang formalin untuk mikrobiologi.</li>
+      </ul>
+      <h3 class="text-lg font-medium text-cyan mb-2">Pemeriksaan Langsung</h3>
+      <p class="text-text-dim leading-relaxed mb-4">Pewarnaan Gram, tahan asam (AFB), KOH (jamur), mikroskop lapangan gelap (spirochaeta). Pemeriksaan genetik (PCR), uji imuno, dan serologi untuk identifikasi cepat.</p>
+    `
+  },
+  {
+    id: "farmako-1",
+    title: "Farmakologi 1 — Farmakokinetik Obat",
+    category: "farmako",
+    description: "Proses ADME, rute pemberian, bioavailabilitas, kurva kadar obat, waktu paruh, dan faktor yang mempengaruhi farmakokinetik.",
+    content: `
+      <h2 class="text-xl font-semibold text-text mb-3">Farmakokinetik (ADME)</h2>
+      <p class="text-text-dim leading-relaxed mb-4">Farmakokinetik adalah perjalanan obat di dalam tubuh dari tempat pemberian ke site of action, meliputi Absorpsi, Distribusi, Metabolisme, dan Ekskresi (ADME). Dua faktor utama: sifat fisik/kimia obat dan kondisi fisiologis/patofisiologis individu.</p>
+      <h3 class="text-lg font-medium text-cyan mb-2">1. Absorpsi</h3>
+      <p class="text-text-dim leading-relaxed mb-4">Transfer obat dari tempat pemberian ke aliran darah. Variabel: kecepatan (menentukan onset) dan kelengkapan (menentukan bioavailabilitas).</p>
+      <ul class="list-disc list-inside text-text-dim space-y-1 mb-4 ml-2">
+        <li><strong class="text-text">Saluran cerna:</strong> dipengaruhi luas permukaan (usus > lambung), aliran darah, waktu kontak, pengosongan lambung, lipofilisitas, metabolisme lintas pertama (hepar).</li>
+        <li><strong class="text-text">Rektal:</strong> bermanfaat bila pasien muntum/tidak sadar. Area absorbsi terbatas. Perdarahan proksimal → vena porta → metabolisme lintas pertama.</li>
+        <li><strong class="text-text">Sublingual/Bukal:</strong> kapiler bermuara langsung ke vena cava superior → tanpa metabolisme lintas pertama. Absorpsi cepat & lengkap.</li>
+        <li><strong class="text-text">Intravena:</strong> bioavailabilitas 100%, tanpa absorpsi.</li>
+        <li><strong class="text-text">Intramuskular & Subkutan:</strong> diabsorpsi ke pembuluh darah sekitar jaringan otot.</li>
+        <li><strong class="text-text">Inhalasi:</strong> untuk gas/aerosol, absorbsi via epitel paru & mukosa saluran nafas. Onset cepat.</li>
+        <li><strong class="text-text">Transdermal:</strong> patches/koyo, absorpsi lambat, durasi diperpanjang, untuk obat lipofilik.</li>
+        <li><strong class="text-text">Intratekal:</strong> injeksi langsung ke kanalis spinalis untuk obat yang sulit menembus BBB.</li>
+      </ul>
+      <h3 class="text-lg font-medium text-cyan mb-2">2. Distribusi</h3>
+      <p class="text-text-dim leading-relaxed mb-4">Obat meninggalkan aliran darah ke jaringan interstitial/sel. Faktor penentu:</p>
+      <ul class="list-disc list-inside text-text-dim space-y-1 mb-4 ml-2">
+        <li><strong class="text-text">Aliran darah:</strong> semakin banyak aliran, semakin besar distribusi.</li>
+        <li><strong class="text-text">Ikatan protein plasma:</strong> obat asam lemah → albumin; basa lemah → α1-glikoprotein. Obat terikat protein tidak dapat melalui celah endotel.</li>
+        <li><strong class="text-text">Lipofilisitas:</strong> obat lipofilik mudah menembus membran sel lipid bilayer. Obat hidrofilik melalui pori/protein karier.</li>
+        <li><strong class="text-text">Derajat ionisasi (pKa vs pH):</strong> Henderson-Hasselbalch. Obat terionisasi sulit menembus membran.</li>
+        <li><strong class="text-text">Volume distribusi (Vd):</strong> volume hipotetikal tempat obat berada. Lipofilik → Vd besar. Terikat protein kuat → Vd kecil.</li>
+        <li><strong class="text-text">Kehamilan:</strong> sawar uri seperti saluran cerna, hampir semua obat yang diabsorbsi ibu dapat masuk ke janin. Keseimbangan darah ibu-janin ~40 menit.</li>
+      </ul>
+      <h3 class="text-lg font-medium text-cyan mb-2">3. Metabolisme (Biotransformasi)</h3>
+      <p class="text-text-dim leading-relaxed mb-4">Perubahan struktur kimia obat oleh enzim agar lebih polar/hidrofilik → mudah diekskresikan ginjal. Hanya obat bebas yang dimetabolisme. Hati adalah tempat utama.</p>
+      <ul class="list-disc list-inside text-text-dim space-y-1 mb-4 ml-2">
+        <li><strong class="text-text">Fase I:</strong> oksidasi, reduksi, hidrolisis, dealkilasi. Enzim utama: CYP450 (CYP3A4 ~30%, CYP2D6 ~5%, dsb).</li>
+        <li><strong class="text-text">Fase II:</strong> konjugasi dengan senyawa endogen (UDP glucuronic acid, glutathione, sulfat, asetil-CoA). Enzim: UDP-glukuronil transferase, N-acetyl transferase, dll.</li>
+        <li><strong class="text-text">Kinetik:</strong> Zero order (kecepatan konstan, enzim jenuh) vs First order (proporsional terhadap kadar obat bebas).</li>
+        <li><strong class="text-text">Inducer:</strong> meningkatkan sintesis/aktivitas enzim → kadar obat turun. <strong>Inhibitor:</strong> blokade enzim → kadar obat naik.</li>
+      </ul>
+      <h3 class="text-lg font-medium text-cyan mb-2">4. Ekskresi</h3>
+      <p class="text-text-dim leading-relaxed mb-4">Pengakhiran efek obat melalui ginjal (utama), keringat, air mata, saliva, air susu, rambut. Proses di ginjal: filtrasi glomerulus, sekresi tubulus (sistem transport aktif), reabsorpsi (terutama obat lipofilik/non-ion di tubulus distal).</p>
+      <p class="text-text-dim leading-relaxed mb-4"><strong>Modifikasi pH urin untuk terapi toksikasi:</strong> Forced alkaline diuresis (NaHCO3) untuk keracunan salisilat, fenobarbital. Forced acid diuresis (NH4Cl) untuk amphetamine, quinidine.</p>
+      <h3 class="text-lg font-medium text-cyan mb-2">Kurva Kadar Obat & Bioavailabilitas</h3>
+      <p class="text-text-dim leading-relaxed mb-4">Bioavailabilitas = fraksi obat utuh yang masuk sirkulasi sistemik. IV = 100%. Oral sering mengalami metabolisme lintas pertama. Parameter: Tmax (waktu kadar puncak), Cmax (kadar puncak), T½ (waktu paruh), onset, durasi. Kadar tunak (steady state) tercapai dalam 4–5 × T½.</p>
+    `
+  },
+  {
+    id: "pato-1",
+    title: "Patologi 1 — Inflammation and Repair",
+    category: "pato",
+    description: "Akut dan kronik inflamasi, mediator, vaskular reaction, leukocyte recruitment, phagocytosis, granulomatous, tissue repair & regeneration.",
+    content: `
+      <h2 class="text-xl font-semibold text-text mb-3">Inflammation and Repair</h2>
+      <p class="text-text-dim leading-relaxed mb-4">Inflamasi adalah respon jaringan vaskularis terhadap infeksi dan kerusakan jaringan, membawa sel & molekul pertahanan dari sirkulasi ke situs yang dibutuhkan untuk mengeliminasi agen ofensif. Tanpa inflamasi, infeksi tidak terkendali, luka tidak sembuh.</p>
+      <h3 class="text-lg font-medium text-cyan mb-2">Komponen & Penyebab</h3>
+      <ul class="list-disc list-inside text-text-dim space-y-1 mb-4 ml-2">
+        <li><strong class="text-text">Komponen utama:</strong> pembuluh darah & leukosit.</li>
+        <li><strong class="text-text">Penyebab:</strong> infeksi (bakteri, virus, fungal, parasit), nekrosis jaringan (iskemia, trauma, thermal/chemical injury), foreign bodies, immune reactions (hipersensitivitas).</li>
+      </ul>
+      <h3 class="text-lg font-medium text-cyan mb-2">5 R's of Inflammation</h3>
+      <ol class="list-decimal list-inside text-text-dim space-y-1 mb-4 ml-2">
+        <li>Recognition of injurious agent</li>
+        <li>Recruitment of leukocytes</li>
+        <li>Removal of the agent</li>
+        <li>Regulation (control) of response</li>
+        <li>Resolution (repair)</li>
+      </ol>
+      <h3 class="text-lg font-medium text-cyan mb-2">Acute Inflammation</h3>
+      <p class="text-text-dim leading-relaxed mb-4">Respon cepat (menit–jam), singkat (jam–beberapa hari). Tanda kardinal: rubor, tumor, calor, dolor, functio laesa. Komponen vaskular: vasodilatasi (histamin → erythema & panas), peningkatan permeabilitas (edema), stasis, margination & emigrasi leukosit (neutrofil).</p>
+      <p class="text-text-dim leading-relaxed mb-4"><strong>Vascular leakage mechanisms:</strong> (1) kontraksi endothelial (histamin, bradykinin, leukotrienes), (2) endothelial injury (burns, microbial toxins), (3) transcytosis (VEGF).</p>
+      <p class="text-text-dim leading-relaxed mb-4"><strong>Leukocyte recruitment:</strong> margination → rolling (selectins) → adhesion (integrins) → transmigration/diapedesis (ICAM/VCAM, chemokines) → chemotaxis di jaringan (C5a, LTB4, bakterial products).</p>
+      <h3 class="text-lg font-medium text-cyan mb-2">Phagocytosis</h3>
+      <p class="text-text-dim leading-relaxed mb-4">Tiga langkah: (1) recognition & attachment (opsonin: C3b, IgG), (2) engulfment → phagosome + lysosome = phagolysosome, (3) killing/degradasi (ROS, NO, enzim lisosomal).</p>
+      <h3 class="text-lg font-medium text-cyan mb-2">Mediator Inflamasi</h3>
+      <ul class="list-disc list-inside text-text-dim space-y-1 mb-4 ml-2">
+        <li><strong class="text-text">Vasoactive amines:</strong> histamin (mast cells, basofil) → vasodilatasi & permeabilitas; serotonin (platelets).</li>
+        <li><strong class="text-text">Arachidonic acid metabolites:</strong> prostaglandins (PGI2, PGE2 → vasodilatasi, pain, fever via COX), leukotrienes (LTB4 → chemotaxis; LTC4/D4/E4 → vasokonstriksi & permeabilitas via lipoxygenase), lipoxins (anti-inflamasi).</li>
+        <li><strong class="text-text">Cytokines:</strong> TNF, IL-1 (endothelial activation, fever, acute-phase), IL-6 (liver acute-phase proteins), chemokines (chemotaxis).</li>
+        <li><strong class="text-text">Complement:</strong> C3a/C5a (anaphylatoxins → histamin), C3b (opsonin), MAC (lysis).</li>
+        <li><strong class="text-text">PAF, Kinins, Neuropeptides.</strong></li>
+      </ul>
+      <h3 class="text-lg font-medium text-cyan mb-2">Morphologic Patterns of Acute Inflammation</h3>
+      <ul class="list-disc list-inside text-text-dim space-y-1 mb-4 ml-2">
+        <li><strong class="text-text">Serous:</strong> exudat cairan cell-poor (blister, effusi pleura/peritoneum).</li>
+        <li><strong class="text-text">Fibrinous:</strong> exudat fibrin (perikarditis, pleuritis, meningitis).</li>
+        <li><strong class="text-text">Purulent (suppurative):</strong> pus = neutrofil + liquefied debris + edema. Abscess = localized collection.</li>
+        <li><strong class="text-text">Necrotizing/ulcerative:</strong> nekrosis jaringan superfisial.</li>
+      </ul>
+      <h3 class="text-lg font-medium text-cyan mb-2">Chronic Inflammation</h3>
+      <p class="text-text-dim leading-relaxed mb-4">Durasi minggu–bulan, koeksistensi inflamasi, injury, dan repair. Sel: makrofag (dominan), limfosit, plasma cells, eosinofil (IgE/parasit). Fitur: tissue destruction, angiogenesis, fibrosis. Granulomatous: collections activated macrophages (epithelioid cells) + multinucleated giant cells (Langhans) ± caseous necrosis (TB).</p>
+      <h3 class="text-lg font-medium text-cyan mb-2">Systemic Effects</h3>
+      <p class="text-text-dim leading-relaxed mb-4">Fever (IL-1/TNF → PGE2 di hipotalamus), leukocytosis (left shift), acute-phase proteins (CRP, fibrinogen oleh IL-6), septic shock (TNF tinggi → DIC, hipotensi).</p>
+      <h3 class="text-lg font-medium text-cyan mb-2">Tissue Repair</h3>
+      <p class="text-text-dim leading-relaxed mb-4">Regenerasi (hepat, epidermis) vs scar formation (fibrosis). Langkah: angiogenesis → granulation tissue (fibroblasts + vessels + leukocytes) → remodeling (kolagen tipe III → tipe I). Faktor pengaruh: infeksi, diabetes, nutrisi (vitamin C), steroid, perfusi, foreign bodies.</p>
+      <p class="text-text-dim leading-relaxed mb-4"><strong>Healing by first intention:</strong> surgical incision, minimal loss. <strong>Second intention:</strong> large wounds, abscesses, ulceration → lebih banyak scarring. Keloid: scar tissue grows beyond wound boundaries.</p>
+    `
+  },
+  {
+    id: "pato-2",
+    title: "Patologi 2 — Neoplasia",
+    category: "pato",
+    description: "Definisi neoplasia, benign vs malignant, diferensiasi, metastasis, basis molekuler, hallmarks of cancer, grading, staging, dan diagnosis.",
+    content: `
+      <h2 class="text-xl font-semibold text-text mb-3">Neoplasia</h2>
+      <p class="text-text-dim leading-relaxed mb-4">Neoplasia = "new growth" (tumor). Komponen: (1) neoplastic cells (parenchyma), (2) reactive stroma (connective tissue, blood vessels, immune cells). Oncology = studi tentang tumor.</p>
+      <h3 class="text-lg font-medium text-cyan mb-2">Nomenklatur</h3>
+      <ul class="list-disc list-inside text-text-dim space-y-1 mb-4 ml-2">
+        <li><strong class="text-text">Benign mesenchymal:</strong> fibroma, lipoma, chondroma, osteoma (suffix -oma).</li>
+        <li><strong class="text-text">Benign epithelial:</strong> adenoma (glandular), papilloma (fingerlike/warty), cystadenoma (cystic), polyp (projection into lumen).</li>
+        <li><strong class="text-text">Malignant epithelial:</strong> carcinoma (squamous cell, adenocarcinoma).</li>
+        <li><strong class="text-text">Malignant mesenchymal:</strong> sarcoma (fibrosarcoma, liposarcoma, osteosarcoma).</li>
+        <li><strong class="text-text">Teratoma:</strong> tumor dari >1 germ layer. Hamartoma = disorganized benign mass. Choristoma = heterotopic rest.</li>
+      </ul>
+      <h3 class="text-lg font-medium text-cyan mb-2">Benign vs Malignant</h3>
+      <ul class="list-disc list-inside text-text-dim space-y-1 mb-4 ml-2">
+        <li><strong class="text-text">Differentiation:</strong> benign = well differentiated; malignant = poor differentiation/anaplasia.</li>
+        <li><strong class="text-text">Rate of growth:</strong> benign = slow; malignant = faster.</li>
+        <li><strong class="text-text">Local invasion:</strong> benign = circumscribed/capsulated; malignant = infiltrative, no capsule.</li>
+        <li><strong class="text-text">Metastasis:</strong> benign = no; malignant = yes (defines malignancy).</li>
+      </ul>
+      <h3 class="text-lg font-medium text-cyan mb-2">Differentiation and Anaplasia</h3>
+      <p class="text-text-dim leading-relaxed mb-4">Differentiation = sejauh mana sel tumor menyerupai sel normal. Anaplasia = lack of differentiation (hallmark of malignancy). Ciri anaplasia: pleomorphism, abnormal nuclear morphology (nuclear-to-cytoplasm ratio ↑, hyperchromasia), banyak mitosis & abnormal, loss of polarity, necrosis.</p>
+      <p class="text-text-dim leading-relaxed mb-4"><strong>Dysplasia:</strong> disordered growth, loss of uniformity & architectural orientation. <strong>Carcinoma in situ:</strong> full-thickness dysplasia tanpa breach basement membrane. Invasive = breach basement membrane.</p>
+      <h3 class="text-lg font-medium text-cyan mb-2">Metastasis</h3>
+      <p class="text-text-dim leading-relaxed mb-4">Spread ke site yang fisik diskontinu dengan primary tumor. Pathways: (1) direct seeding (ovarium, GI ke peritoneum), (2) lymphatic spread (carcinoma), (3) hematogenous spread (sarcoma, liver, lung).</p>
+      <h3 class="text-lg font-medium text-cyan mb-2">Epidemiologi & Risk Factors</h3>
+      <p class="text-text-dim leading-relaxed mb-4">Insidens bervariasi geografis, umur, ras. Faktor lingkungan dominan: infectious agents (HPV, HBV, H. pylori), smoking, alcohol, diet, obesity, reproductive history. Chronic inflammation → precursor lesions (Barrett esophagus, squamous metaplasia bronchus/bladder, colonic metaplasia stomach).</p>
+      <h3 class="text-lg font-medium text-cyan mb-2">Molecular Basis of Cancer</h3>
+      <p class="text-text-dim leading-relaxed mb-4">Nonlethal genetic damage → clonal expansion. Empat kelas gen regulator: (1) proto-oncogenes (growth-promoting), (2) tumor suppressor genes (growth-inhibiting), (3) apoptosis regulators, (4) DNA repair genes.</p>
+      <p class="text-text-dim leading-relaxed mb-4"><strong>Hallmarks of Cancer:</strong> (1) self-sufficiency growth signals, (2) insensitivity to growth-inhibitory signals, (3) altered cellular metabolism (aerobic glycolysis/Warburg effect), (4) evasion of apoptosis, (5) limitless replicative potential (telomerase), (6) sustained angiogenesis (VEGF), (7) invasion & metastasis, (8) evasion of host immune response.</p>
+      <p class="text-text-dim leading-relaxed mb-4"><strong>Key genes:</strong> RB (G1/S checkpoint, inactivated in most cancers), TP53 (guardian of genome, most frequently mutated), RAS (signal transduction), MYC (transcription factor), PTEN (PI3K pathway inhibitor).</p>
+      <h3 class="text-lg font-medium text-cyan mb-2">Clinical Aspects</h3>
+      <ul class="list-disc list-inside text-text-dim space-y-1 mb-4 ml-2">
+        <li><strong class="text-text">Cachexia:</strong> progressive loss body fat & lean mass, anorexia, anemia.</li>
+        <li><strong class="text-text">Paraneoplastic syndromes:</strong> symptoms not explained by metastasis or native hormones (ectopic ACTH, PTHrP, neurologic syndromes).</li>
+        <li><strong class="text-text">Grading:</strong> cytologic appearance, degree of differentiation.</li>
+        <li><strong class="text-text">Staging:</strong> TNM (size, nodes, metastases) — lebih penting klinis.</li>
+      </ul>
+      <h3 class="text-lg font-medium text-cyan mb-2">Laboratory Diagnosis</h3>
+      <p class="text-text-dim leading-relaxed mb-4">Excision/biopsy, fine-needle aspiration, cytologic smears. Immunohistochemistry (IHC), flow cytometry, molecular analyses (DNA sequencing, RNA profiling), tumor markers (PSA, CEA, CA-125), circulating tumor cells/DNA.</p>
+    `
+  },
+  {
+    id: "farmako-2",
+    title: "Farmakologi 2 — Pengantar Farmakologi",
+    category: "farmako",
+    description: "Definisi farmakologi, sejarah, sifat obat, reseptor, agonis-antagonis, dosis, efek samping, klasifikasi obat, dan uji klinik.",
+    content: `
+      <h2 class="text-xl font-semibold text-text mb-3">Pengantar Farmakologi</h2>
+      <p class="text-text-dim leading-relaxed mb-4">Farmakologi (farmakon = obat, logos = ilmu) mempelajari sejarah, sifat fisik/kimia, cara mencampur/membuat obat, efek terhadap fungsi biokimia/fisiologi, ADME, efek terapi, dan keracunan. Cabang: farmakognosi (sumber alam), biofarmasi (pengaruh sediaan), kemoterapi (membunuh parasit/kanker), posologi (dosis), toksikologi (efek racun), farmakoterapi (penggunaan obat untuk mengobati).</p>
+      <h3 class="text-lg font-medium text-cyan mb-2">Sejarah</h3>
+      <ul class="list-disc list-inside text-text-dim space-y-1 mb-4 ml-2">
+        <li><strong class="text-text">Periode Kuno:</strong> Theophrastus/Paracelsus (1493–1541): "All things are poison, nothing is without poison; the dose alone causes a thing not to be poison."</li>
+        <li><strong class="text-text">Johann Jakob Wepfer (1620–1695):</strong> verifikasi efek farmakologi & toksikologi pada hewan coba.</li>
+        <li><strong class="text-text">Rudolf Buchheim (1820–1879):</strong> mendirikan institute of Pharmacology pertama di Dorpat.</li>
+        <li><strong class="text-text">Oswald Schmiedeberg (1838–1921):</strong> menerbitkan jurnal farmakologi pertama.</li>
+        <li><strong class="text-text">John J. Abel (1857–1938):</strong> Father of American Pharmacology.</li>
+      </ul>
+      <h3 class="text-lg font-medium text-cyan mb-2">Sifat Alamiah Obat & Reseptor</h3>
+      <p class="text-text-dim leading-relaxed mb-4">Obat = substansi yang membawa perubahan fungsi biologik melalui aksi kimia. Interaksi dengan reseptor (molekul spesifik pada permukaan/intraseluler, umumnya protein). Obat bisa disintesis tubuh (hormon) atau xenobiotic (amoksisilin, parasetamol).</p>
+      <ul class="list-disc list-inside text-text-dim space-y-1 mb-4 ml-2">
+        <li><strong class="text-text">Agonis:</strong> mengikat reseptor dan menimbulkan respon. Efek tergantung konsentrasi.</li>
+        <li><strong class="text-text">Antagonis kompetitif:</strong> berkompetisi dengan ligand untuk menduduki reseptor → menghambat aktivitas agonis. Contoh: PABA vs sulfonamid.</li>
+        <li><strong class="text-text">Antagonis non-kompetitif:</strong> berikatan di situs lain pada reseptor, mengurangi/ menghentikan aktivitas ligand.</li>
+        <li><strong class="text-text">Agonis parsial:</strong> memblokir tempat pengikatan ligand agonis penuh.</li>
+      </ul>
+      <p class="text-text-dim leading-relaxed mb-4">Ikatan obat-reseptor: ionik, hidrogen, hidrofobik, van der Waals, kovalen. Struktur kimia berhubungan erat dengan afinitas. D + R ⇌ DR → Efek. Intensitas efek ∝ fraksi reseptor yang diduduki.</p>
+      <h3 class="text-lg font-medium text-cyan mb-2">Istilah Penting</h3>
+      <ul class="list-disc list-inside text-text-dim space-y-1 mb-4 ml-2">
+        <li><strong class="text-text">Efikasi:</strong> respon maksimal yang dihasilkan obat.</li>
+        <li><strong class="text-text">Potensi:</strong> ukuran berapa banyak obat dibutuhkan untuk respon tertentu (semakin rendah dosis → semakin poten).</li>
+        <li><strong class="text-text">Indeks terapi:</strong> rasio dosis toksis / dosis efektif.</li>
+        <li><strong class="text-text">Antidotum:</strong> obat yang melawan racun (NaHCO3 untuk keracunan jengkol).</li>
+        <li><strong class="text-text">Potensiasi:</strong> kombinasi 2 obat menghasilkan efek > jumlah efek masing-masing.</li>
+        <li><strong class="text-text">Sumasi:</strong> efek gabungan = jumlah aljabar efek individu.</li>
+        <li><strong class="text-text">Sinergisme:</strong> efek gabungan > jumlah aljabar.</li>
+      </ul>
+      <h3 class="text-lg font-medium text-cyan mb-2">Dosis & Faktor yang Mempengaruhi</h3>
+      <p class="text-text-dim leading-relaxed mb-4">Dosis minimal: terkecil yang masih berkhasiat. Dosis maksimal: terbesar tanpa toksis. Dosis toksis: menyebabkan gejala keracunan. Dosis letal (LD50): membunuh 50% hewan coba. Faktor: umur, BB, seks, waktu pemberian, cara pemberian, kecepatan pengeluaran, kombinasi obat, ras, spesies.</p>
+      <h3 class="text-lg font-medium text-cyan mb-2">Efek Samping & Toleransi</h3>
+      <ul class="list-disc list-inside text-text-dim space-y-1 mb-4 ml-2">
+        <li><strong class="text-text">Hipersensitif/alergi:</strong> obat sebagai hapten. Steven Johnson Syndrome (berat).</li>
+        <li><strong class="text-text">Toleransi:</strong> resistensi terhadap dosis biasa (morfin). Toleransi silang (alkohol & eter), akut (takifilaksis: efedrin vs tekanan darah).</li>
+        <li><strong class="text-text">Idiosinkrasi:</strong> efek abnormal dari obat (morfin → excitement pada individu tertentu).</li>
+        <li><strong class="text-text">Habituasi:</strong> kebiasaan psikologis (psikodependent).</li>
+        <li><strong class="text-text">Adiksi:</strong> ketagihan fisik, gejala putus obat (GPO).</li>
+      </ul>
+      <h3 class="text-lg font-medium text-cyan mb-2">Klasifikasi Obat (Permenkes RI No. 949/2000)</h3>
+      <ul class="list-disc list-inside text-text-dim space-y-1 mb-4 ml-2">
+        <li><strong class="text-text">Obat Bebas:</strong> dijual tanpa resep (minyak kayu putih, paracetamol, vit C).</li>
+        <li><strong class="text-text">Obat Bebas Terbatas (W):</strong> dengan tanda peringatan (antihistamin, klorokuin).</li>
+        <li><strong class="text-text">Obat Keras (G):</strong> berbahaya tanpa resep (adrenalin, antibiotik).</li>
+        <li><strong class="text-text">OWA:</strong> obat keras yang bisa diserahkan apoteker tanpa resep (salbutamol, ranitidin).</li>
+        <li><strong class="text-text">Narkotika:</strong> morfin, kodein, heroin, ganja, kokain.</li>
+        <li><strong class="text-text">Psikotropika:</strong> amfetamin, diazepam, fenobarbital, lisergida.</li>
+      </ul>
+      <h3 class="text-lg font-medium text-cyan mb-2">Uji Klinik Obat</h3>
+      <ol class="list-decimal list-inside text-text-dim space-y-1 mb-4 ml-2">
+        <li><strong class="text-text">Fase I:</strong> pertama kali pada manusia, keamanan obat.</li>
+        <li><strong class="text-text">Fase II:</strong> pada kelompok kecil penderita, efek farmakologik (100–200 orang).</li>
+        <li><strong class="text-text">Fase III:</strong> memastikan khasiat vs plasebo/obat pembanding (minimal 500 orang).</li>
+        <li><strong class="text-text">Fase IV:</strong> post-marketing surveillance, pola penggunaan di masyarakat.</li>
+      </ol>
+    `
+  }
+];
+
+const quizzesData = [
+  {
+    id: "imun-1",
+    title: "Kuis Dasar Sistem Imun",
+    category: "imun",
+    questions: [
+      { q: "Apa karakteristik utama sistem imun yang memungkinkan vaksinasi bekerja?", options: ["Dapat dimanipulasi", "Bersifat protektif sepanjang hidup (memori)", "Respon mencakup inflamasi", "Bersifat spesifik"], correct: 1, explanation: "Memory cells (sel memori) memungkinkan sistem imun 'mengingat' antigen sehingga respon kedua lebih cepat dan kuat — dasar dari vaksinasi." },
+      { q: "Sel yang berperan sebagai Antigen Presenting Cell (APC) pada respon imun alami adalah?", options: ["Sel T helper", "Sel B", "Makrofag", "Sel plasma"], correct: 2, explanation: "Makrofag memfagositosis antigen, memprosesnya, dan mempresentasikannya ke sel T helper menggunakan MHC." },
+      { q: "MHC Kelas I diekspresikan pada?", options: ["Hanya sel imun", "Semua sel yang bernukleus", "Hanya sel B", "Hanya sel T"], correct: 1, explanation: "MHC Kelas I ada pada semua sel bernukleus dan mempresentasikan antigen endogen (misal virus di dalam sel). MHC Kelas II terutama pada sel imun." },
+      { q: "Respon imun humoral dimediasi oleh?", options: ["Sel T CD8", "Sel T CD4", "Sel B / antibodi", "Sel NK"], correct: 2, explanation: "Respon humoral melibatkan antibodi yang dihasilkan oleh sel plasma (diferensiasi dari sel B)." },
+      { q: "Apa yang terjadi pada anafilaksis?", options: ["Pelepasan interferon", "Pelepasan histamin oleh sel mast", "Penghambatan komplemen", "Fagositosis berlebihan"], correct: 1, explanation: "Pada alergi berat, IgE memicu sel mast melepaskan histamin dalam jumlah besar → anafilaksis/shock." }
+    ]
+  },
+  {
+    id: "imun-2",
+    title: "Kuis Limfadenopati Non Neoplastik",
+    category: "imun",
+    questions: [
+      { q: "Pola reaktif paling umum pada limfadenopati adalah?", options: ["Paracortical hyperplasia", "Follicular hyperplasia", "Sinus histiocytosis", "Diffuse hyperplasia"], correct: 1, explanation: "Follicular hyperplasia adalah pola reaktif paling umum, akibat aktivasi B-cell di germinal center." },
+      { q: "Ciri khas histologi Rosai-Dorfman disease adalah?", options: ["Caseous necrosis", "Emperipolesis", "Starry-sky appearance", "Dermatopathic change"], correct: 1, explanation: "Rosai-Dorfman (Sinus Histiocytosis with Massive Lymphadenopathy) ditandai dengan emperipolesis — sel limfosit ada di dalam sitoplasma makrofag besar." },
+      { q: "Granuloma dengan caseous necrosis + Langhans giant cells paling khas untuk?", options: ["Sarcoidosis", "Tuberkulosis", "Toxoplasmosis", "Kikuchi disease"], correct: 1, explanation: "TB adalah prototipe granulomatous disease dengan caseous necrosis dan Langhans giant cells. Sarcoidosis biasanya non-necrotizing." },
+      { q: "Kapan biopsi KGB umumnya diindikasikan?", options: ["Setelah 1 minggu", "Setelah 4–6 minggu bila tidak mengecil", "Setelah 1 hari", "Hanya bila nyeri"], correct: 1, explanation: "Banyak guideline menyarankan biopsi bila node tidak mengecil setelah 4–6 minggu atau belum normal dalam 8–12 minggu." },
+      { q: "Dermatopathic lymphadenopathy terkait dengan?", options: ["Infeksi virus", "Penyakit kulit kronis", "Trauma", "Autoimun sistemik"], correct: 1, explanation: "Dermatopathic lymphadenopathy adalah paracortical hyperplasia yang terlihat pada chronic skin diseases (eksem, psoriasis) dan cutaneous T-cell lymphoma." }
+    ]
+  },
+  {
+    id: "mikro-1",
+    title: "Kuis Diagnostik Mikrobiologi",
+    category: "mikro",
+    questions: [
+      { q: "Gold standard pengambilan urine untuk kultur adalah?", options: ["Urine porsi tengah", "Urine kateter", "Pungsi suprapubic", "Urine spontan"], correct: 2, explanation: "Pungsi suprapubic dianggap gold standard karena menghindari kontaminasi flora distal uretra." },
+      { q: "Perbandingan darah dengan media kultur untuk dewasa adalah?", options: ["1:5", "1:10", "1:20", "1:1"], correct: 1, explanation: "Perbandingan darah:media adalah 1:10. Dewasa 10–20 ml, anak 1–5 ml." },
+      { q: "Medium transport untuk spesimen anaerob adalah?", options: ["Cary-Blair", "Thioglikolat", "BHI broth", "Middlebrook 7H9"], correct: 1, explanation: "Thioglikolat adalah sistem transport anaerob. Cary-Blair untuk tinja. BHI untuk aerob. Middlebrook untuk TB." },
+      { q: "Pemeriksaan mikrobiologi yang TIDAK BOLEH menggunakan formalin adalah?", options: ["Biopsi jaringan untuk histopatologi", "Biopsi jaringan untuk mikrobiologi", "Pap smear", "FNAB sitologi"], correct: 1, explanation: "Formalin mematikan kuman sehingga dilarang untuk pemeriksaan mikrobiologi; gunakan media cair seperti BHI broth." },
+      { q: "Spesimen yang harus segera diperiksa dan tidak boleh disimpan di lemari es adalah?", options: ["Darah", "Urine", "Tinja", "Cairan serebrospinal (CSF)"], correct: 3, explanation: "CSF sangat aseptis, mahal, dan harus segera diperiksa di lab. Tidak boleh disimpan di lemari es." }
+    ]
+  },
+  {
+    id: "farmako-1",
+    title: "Kuis Farmakokinetik",
+    category: "farmako",
+    questions: [
+      { q: "Bioavailabilitas obat yang diberikan intravena adalah?", options: ["50%", "75%", "100%", "Tergantung obat"], correct: 2, explanation: "Intravena menghindari proses absorpsi sehingga bioavailabilitasnya 100%." },
+      { q: "Waktu yang diperlukan untuk mencapai kadar tunak (steady state) adalah?", options: ["1–2 kali waktu paruh", "3 kali waktu paruh", "4–5 kali waktu paruh", "10 kali waktu paruh"], correct: 2, explanation: "Kadar tunak diperkirakan tercapai dalam waktu 4–5 × waktu paruh (T½)." },
+      { q: "Organ utama metabolisme obat adalah?", options: ["Ginjal", "Hati", "Paru-paru", "Lambung"], correct: 1, explanation: "Hati adalah organ utama metabolisme obat karena kaya akan enzim CYP450 dan lainnya." },
+      { q: "Obat asam lemah pada pH lambung (pH 1,4) dengan pKa 4,4 akan?", options: ["Banyak terionisasi", "Sedikit terionisasi", "Tidak terionisasi sama sekali", "Tidak bisa diabsorpsi"], correct: 1, explanation: "Rumus Henderson-Hasselbalch: pH – pKa = 1,4 – 4,4 = –3 → [A⁻]/[HA] = 10⁻³. Artinya hanya 0,1% terionisasi, 99,9% tidak terion → mudah diabsorpsi di lambung." },
+      { q: "Forced alkaline diuresis menggunakan NaHCO3 digunakan untuk?", options: ["Keracunan amphetamine", "Keracunan salisilat", "Keracunan quinidine", "Keracunan fenobarbital"], correct: 1, explanation: "Forced alkaline diuresis dengan NaHCO3 digunakan untuk keracunan salisilat, fenobarbital, dan isoniazid agar obat terionisasi di urin basa → tidak diabsorpsi kembali → ekskresi meningkat." }
+    ]
+  },
+  {
+    id: "pato-1",
+    title: "Kuis Inflammation and Repair",
+    category: "pato",
+    questions: [
+      { q: "Mediator utama yang menyebabkan vasodilatasi dan peningkatan permeabilitas vaskular pada inflamasi akut adalah?", options: ["Prostaglandin", "Histamin", "Leukotriene", "Cytokine"], correct: 1, explanation: "Histamin adalah mediator utama awal yang dilepaskan mast cells/basofil, menyebabkan vasodilatasi dan permeabilitas venules." },
+      { q: "Produk arachidonic acid yang bersifat anti-inflamasi adalah?", options: ["Prostaglandin", "Leukotriene", "Lipoxin", "Thromboxane"], correct: 2, explanation: "Lipoxins, berbeda dengan prostaglandin dan leukotrienes, justru menekan inflamasi dengan menghambat rekrutmen leukosit." },
+      { q: "Granuloma dengan caseous necrosis paling khas untuk?", options: ["Sarcoidosis", "Tuberkulosis", "Crohn disease", "Syphilis"], correct: 1, explanation: "TB adalah prototipe granulomatous disease dengan caseous necrosis. Sarcoidosis umumnya non-necrotizing." },
+      { q: "Sel yang dominan pada inflamasi kronik adalah?", options: ["Neutrofil", "Eosinofil", "Makrofag", "Basofil"], correct: 2, explanation: "Makrofag adalah sel dominan pada inflamasi kronik, disertai limfosit dan plasma cells. Neutrofil dominan pada akut." },
+      { q: "Healing by second intention terjadi pada?", options: ["Surgical incision rapi", "Clean wound dengan sutur", "Large wounds dan abscess", "Superficial scratch"], correct: 2, explanation: "Second intention healing terjadi pada large wounds, abscesses, ulceration dengan lebih banyak tissue loss dan scarring." }
+    ]
+  },
+  {
+    id: "pato-2",
+    title: "Kuis Neoplasia",
+    category: "pato",
+    questions: [
+      { q: "Hallmark of malignancy yang paling definitif adalah?", options: ["Pleomorphism", "Anaplasia", "Metastasis", "Rapid growth"], correct: 2, explanation: "Metastasis (spread ke site diskontinu) adalah definisi definitive malignancy. Benign tumors tidak metastasize." },
+      { q: "Gen yang paling sering dimutasi pada kanker manusia dan dikenal sebagai 'Guardian of the Genome' adalah?", options: ["RB", "TP53", "RAS", "MYC"], correct: 1, explanation: "TP53 adalah tumor suppressor gene yang paling sering dimutasi pada kanker manusia, mengatur DNA repair, apoptosis, dan cell cycle." },
+      { q: "Proses metabolic switch ke aerobic glycolysis pada sel kanker disebut?", options: ["Krebs effect", "Warburg effect", "Pasteur effect", "Crabtree effect"], correct: 1, explanation: "Warburg effect adalah fenomena di mana sel kanker melakukan glycolysis secara aerobik meski ada oksigen, untuk memenuhi kebutuhan biosintesis." },
+      { q: "Precursor lesion yang muncul akibat gastric reflux di esophagus adalah?", options: ["Squamous metaplasia", "Barrett esophagus", "Colonic metaplasia", "Dysplasia serviks"], correct: 1, explanation: "Barrett esophagus adalah gastric/colonic metaplasia dari esophageal mucosa akibat chronic gastric reflux, meningkatkan risiko adenokarsinoma." },
+      { q: "Staging tumor yang lebih penting secara klinis dibanding grading adalah karena staging menilai?", options: ["Derajat diferensiasi sel", "Ukuran, spread lokal, dan metastasis", "Kecepatan pertumbuhan", "Pleomorphism nuklear"], correct: 1, explanation: "Staging (TNM) menilai size, local/regional lymph node spread, dan distant metastases — lebih prediktif untuk prognosis dan treatment planning." }
+    ]
+  },
+  {
+    id: "farmako-2",
+    title: "Kuis Pengantar Farmakologi",
+    category: "farmako",
+    questions: [
+      { q: "Menurut Paracelsus, apa yang membedakan obat dengan racun?", options: ["Sumber bahan", "Dosis", "Cara pemberian", "Bentuk sediaan"], correct: 1, explanation: "Paracelsus: 'All things are poison, nothing is without poison; the dose alone causes a thing not to be poison.'" },
+      { q: "Obat yang berkompetisi dengan PABA untuk reseptor yang sama adalah?", options: ["Antagonis kompetitif", "Antagonis non-kompetitif", "Agonis parsial", "Agonis penuh"], correct: 0, explanation: "Sulfonamid adalah antagonis kompetitif yang berkompetisi dengan PABA untuk reseptor enzim yang sama pada bakteri." },
+      { q: "Fase uji klinik yang bertujuan memastikan obat benar-benar berkhasiat dengan sampel minimal 500 orang adalah?", options: ["Fase I", "Fase II", "Fase III", "Fase IV"], correct: 2, explanation: "Fase III adalah confirmatory trial dengan sampel besar (minimal 500) untuk membandingkan dengan plasebo/obat standar." },
+      { q: "Obat yang dijual bebas tanpa resep dokter menurut Permenkes RI termasuk golongan?", options: ["Obat Keras (G)", "Obat Bebas", "OWA", "Narkotika"], correct: 1, explanation: "Obat Bebas (contoh: paracetamol, vit C, minyak kayu putih) boleh dijual tanpa resep dokter." },
+      { q: "Indeks terapi adalah rasio antara?", options: ["Dosis efektif dan dosis toksis", "Dosis toksis dan dosis efektif", "LD50 dan ED50", "ED50 dan LD50"], correct: 1, explanation: "Indeks terapi = dosis yang menghasilkan toksisitas / dosis yang menghasilkan efek terapeutik. Semakin besar indeks terapi, semakin aman." }
+    ]
+  }
+];
+
+const examsData = [
+  {
+    id: "exam-imun",
+    title: "Ujian Komprehensif Imunologi",
+    description: "20 soal pilihan ganda • 40 menit • Sistem imun & limfadenopati",
+    questions: [
+      { q: "Sel glial pembentuk mielin di SSP adalah?", options: ["Astrosit", "Oligodendrosit", "Mikroglia", "Sel Schwann"], correct: 1, explanation: "Oligodendrosit membentuk mielin di SSP. Sel Schwann di SST." },
+      { q: "Respon imun adaptif dimulai setelah?", options: ["0–4 jam", "4–96 jam", ">96 jam", "24 jam"], correct: 2, explanation: "Imunitas adaptif dimulai >96 jam setelah infeksi, melibatkan limfosit B dan T." },
+      { q: "MHC Kelas II terutama diekspresikan pada?", options: ["Semua sel bernukleus", "Sel imun (makrofag, dendritik, B, T)", "Hanya sel T", "Hanya sel endotel"], correct: 1, explanation: "MHC Kelas II terutama pada sel imun profesional: makrofag, sel dendritik, sel B, sel T." },
+      { q: "Apa fungsi utama sel T CD8?", options: ["Mengeluarkan sitokin", "Membunuh sel terinfeksi", "Menghasilkan antibodi", "Presentasi antigen"], correct: 1, explanation: "CD8+ cytotoxic T cells berikatan dengan MHC I pada sel terinfeksi dan membunuhnya." },
+      { q: "Pola reaktif limfadenopati yang paling umum adalah?", options: ["Paracortical hyperplasia", "Follicular hyperplasia", "Sinus histiocytosis", "Granulomatous"], correct: 1, explanation: "Follicular hyperplasia adalah pola reaktif paling umum akibat aktivasi B-cell." },
+      { q: "Trias histologi toxoplasmosis pada KGB meliputi?", options: ["Caseous necrosis, Langhans cells, follicular hyperplasia", "Follicular hyperplasia, ill-defined granulomas, marginal zone B-cell hyperplasia", "Dermatopathic change, eosinophils, necrosis", "Starry-sky, monocytoid B cells, neutrophils"], correct: 1, explanation: "Toxoplasmosis: follicular hyperplasia + ill-defined granulomas + marginal zone B-cell hyperplasia." },
+      { q: "Anafilaksis disebabkan oleh pelepasan?", options: ["Interferon gamma", "Histamin", "IL-2", "TNF alpha"], correct: 1, explanation: "IgE memicu sel mast melepaskan histamin → anafilaksis." },
+      { q: "Autoimun lebih sering terjadi pada?", options: ["Pria", "Wanita", "Anak-anak", "Lansia pria"], correct: 1, explanation: "Autoimun lebih sering pada wanita, diduga karena faktor hormonal dan genetik." },
+      { q: "Rosai-Dorfman disease ditandai dengan?", options: ["Caseous necrosis", "Emperipolesis", "Dermatopathic change", "Abscess formation"], correct: 1, explanation: "Rosai-Dorfman: sinus histiocytosis with massive lymphadenopathy + emperipolesis." },
+      { q: "Imunodefisiensi melibatkan sel T menyebabkan infeksi rekuren oleh?", options: ["Bakteri ekstraseluler", "Parasit, virus, bakteri intraseluler", "Fungal superficial", "Gram positive kokus"], correct: 1, explanation: "Defisiensi sel T → infeksi intraseluler (virus, parasit, bakteri intraseluler seperti TB)." },
+      { q: "Manakah yang termasuk secondary lymphoid organ?", options: ["Sumsum tulang", "Timus", "Lymph node", "Kelenjar timus"], correct: 2, explanation: "Lymph node adalah secondary lymphoid organ. Bone marrow dan thymus adalah primary." },
+      { q: "Sel yang tidak memiliki reseptor antigen tetapi memiliki Killer Inhibitory Receptors (KIRs) adalah?", options: ["Sel T", "Sel B", "NK cells", "Makrofag"], correct: 2, explanation: "NK cells tidak memiliki reseptor antigen spesifik tetapi memiliki KIRs untuk mengenali MHC abnormal." },
+      { q: "Apa yang membedakan chronic nonspecific lymphadenitis dari acute?", options: ["Neutrophilic infiltrate", "Follicular hyperplasia dan fibrosis", "Abscess formation", "Vascular congestion"], correct: 1, explanation: "Chronic: mixed reactive patterns, plasma cells, variable fibrosis. Acute: neutrophils, vascular dilation." },
+      { q: "Pada granuloma TB, sel raksasa multinukleat yang khas disebut?", options: ["Foreign body giant cells", "Langhans giant cells", "Touton giant cells", "Reed-Sternberg cells"], correct: 1, explanation: "Langhans giant cells adalah ciri granuloma TB dengan inti berjajar di perifer." },
+      { q: "Supraclavicular lymphadenopathy pada dewasa sangat mencurigakan untuk?", options: ["Infeksi saluran napas atas", "Malignancy (red flag)", "Toxoplasmosis", "Reactive hyperplasia"], correct: 1, explanation: "Supraclavicular node adalah red flag untuk malignancy, terutama abdominal/thoracic." },
+      { q: "HIV menurunkan jumlah sel?", options: ["CD4+ T-cells", "CD8+ T-cells", "Sel B", "NK cells"], correct: 0, explanation: "HIV menginfeksi dan menurunkan CD4+ T-helper cells." },
+      { q: "Memory-B cells adalah dasar dari?", options: ["Autoimun", "Vaksinasi", "Anafilaksis", "Imunodefisiensi"], correct: 1, explanation: "Memory-B cells mengingat antigen sehingga respon kedua lebih cepat — dasar imunisasi." },
+      { q: "Dermatopathic lymphadenopathy terlihat pada?", options: ["Infeksi bakteri", "Penyakit kulit kronis", "Tuberkulosis", "Lymphoma Hodgkin"], correct: 1, explanation: "Dermatopathic lymphadenopathy: paracortical expansion oleh macrophages & T cells pada chronic skin disease." },
+      { q: "Metastasis ke lymph node paling umum dilakukan oleh?", options: ["Sarcoma", "Carcinoma", "Leukemia", "Lymphoma"], correct: 1, explanation: "Carcinoma cenderung metastasize via lymphatic. Sarcoma via hematogenous." },
+      { q: "Ciri khas anaplasia pada malignancy adalah?", options: ["Uniform cells", "Pleomorphism & abnormal mitoses", "Well-differentiated structures", "Capsule formation"], correct: 1, explanation: "Anaplasia: pleomorphism, abnormal nuclear morphology, banyak mitosis, loss of polarity." }
+    ]
+  },
+  {
+    id: "exam-pato-mikro",
+    title: "Ujian Komprehensif Mikrobiologi & Patologi",
+    description: "20 soal pilihan ganda • 40 menit • Diagnostik, inflamasi & neoplasia",
+    questions: [
+      { q: "Spesimen yang tidak boleh disimpan di lemari es adalah?", options: ["Darah", "Urine", "Tinja", "CSF"], correct: 3, explanation: "CSF harus segera diproses, tidak boleh disimpan di lemari es." },
+      { q: "Medium transport untuk kultur anaerob adalah?", options: ["Cary-Blair", "Thioglikolat", "BHI broth", "Middlebrook"], correct: 1, explanation: "Thioglikolat mengandung pereduksi oksigen untuk transport anaerob." },
+      { q: "Pewarnaan untuk deteksi Mycobacterium tuberculosis adalah?", options: ["Gram", "Tahan asam (AFB)", "KOH", "Giemsa"], correct: 1, explanation: "Mycobacterium adalah acid-fast bacilli (AFB) karena dinding sel mengandung mycolic acid." },
+      { q: "Mediator inflamasi yang merupakan anaphylatoxin adalah?", options: ["C3b", "C5a", "IL-6", "TNF"], correct: 1, explanation: "C5a (dan C3a) adalah anaphylatoxins yang memicu histamin release dari mast cells." },
+      { q: "Sel yang dominan pada inflamasi akut adalah?", options: ["Limfosit", "Makrofag", "Neutrofil", "Plasma cell"], correct: 2, explanation: "Neutrofil adalah sel pertama dan dominan pada acute inflammation." },
+      { q: "Hallmark of cancer yang menjelaskan kemampuan sel kanker membelah tanpa batas adalah?", options: ["Angiogenesis", "Limitless replicative potential", "Metastasis", "Evasion apoptosis"], correct: 1, explanation: "Limitless replicative potential (immortality) via telomerase reactivation." },
+      { q: "Gen yang mengatur checkpoint G1/S dan sering inaktivasi pada kanker adalah?", options: ["TP53", "RB", "RAS", "BCL2"], correct: 1, explanation: "RB (Retinoblastoma) adalah key negative regulator G1/S transition." },
+      { q: "Produk arachidonic acid yang bersifat anti-inflamasi adalah?", options: ["PGE2", "LTB4", "Lipoxin", "TXA2"], correct: 2, explanation: "Lipoxins menekan inflamasi dengan menghambat leukocyte recruitment." },
+      { q: "Precursor lesion pada esophagus akibat reflux adalah?", options: ["Squamous cell carcinoma in situ", "Barrett esophagus", "Adenomatous polyp", "Gastric metaplasia"], correct: 1, explanation: "Barrett esophagus = gastric/colonic metaplasia dari esophageal mucosa akibat chronic reflux." },
+      { q: "Abscess adalah?", options: ["Serous effusion", "Localized collection of pus", "Fibrinous exudate", "Granulation tissue"], correct: 1, explanation: "Abscess = localized collection of purulent inflammatory tissue (pus)." },
+      { q: "Obat yang menghambat COX untuk mengurangi nyeri dan demam adalah?", options: ["Kortikosteroid", "Aspirin/NSAID", "Zileuton", "Antihistamin"], correct: 1, explanation: "Aspirin dan NSAIDs adalah COX inhibitors yang menghambat prostaglandin synthesis." },
+      { q: "Keloid adalah?", options: ["Hypertrophic scar within wound boundary", "Scar tissue growing beyond original wound", "Normal healing tissue", "Acute inflammatory mass"], correct: 1, explanation: "Keloid = scar tissue grows beyond boundaries of original wound and does not regress." },
+      { q: "Faktor sistemik yang paling penting menyebabkan abnormal wound healing adalah?", options: ["Hipertensi", "Diabetes", "Anemia ringan", "Obesitas saja"], correct: 1, explanation: "Diabetes adalah salah satu systemic cause paling penting abnormal wound healing (mikrovaskular, neuropati, infeksi)." },
+      { q: "Staging tumor menggunakan sistem?", options: ["G1-G3", "TNM", "WHO grade", "Dukes"], correct: 1, explanation: "TNM (Tumor, Node, Metastasis) adalah sistem staging universal." },
+      { q: "Tumor marker untuk kanker prostat adalah?", options: ["CEA", "CA-125", "PSA", "AFP"], correct: 2, explanation: "PSA (Prostate-Specific Antigen) digunakan untuk screening dan monitoring kanker prostat." },
+      { q: "Pemeriksaan langsung untuk jamur menggunakan?", options: ["Gram stain", "KOH", "AFB", "Wright stain"], correct: 1, explanation: "KOH (Kalia Hidroksida) digunakan untuk melihat hifa jamur dengan menghancurkan sel manusia." },
+      { q: "Komponen complement yang berfungsi opsonin adalah?", options: ["C3a", "C5a", "C3b", "C9"], correct: 2, explanation: "C3b dan iC3b adalah opsonins yang mempromosikan phagocytosis." },
+      { q: "Necrosis dengan granular cheesy appearance pada TB disebut?", options: ["Liquefactive necrosis", "Caseous necrosis", "Coagulative necrosis", "Fat necrosis"], correct: 1, explanation: "Caseous necrosis = granular, cheesy, khas granuloma TB." },
+      { q: "Warburg effect mengacu pada?", options: ["Anaerobic glycolysis", "Aerobic glycolysis", "Oxidative phosphorylation", "Gluconeogenesis"], correct: 1, explanation: "Warburg effect = metabolic switch ke aerobic glycolysis pada sel kanker." },
+      { q: "Hematogenous spread paling umum pada?", options: ["Carcinoma", "Sarcoma", "Basal cell carcinoma", "Lymphoma"], correct: 1, explanation: "Sarcoma cenderung metastasize via blood vessels (hematogenous) ke liver/lung." }
+    ]
+  },
+  {
+    id: "exam-farmako",
+    title: "Ujian Komprehensif Farmakologi",
+    description: "20 soal pilihan ganda • 40 menit • Farmakokinetik & pengantar farmakologi",
+    questions: [
+      { q: "Bioavailabilitas obat oral sering berkurang karena?", options: ["Ekskresi ginjal", "Metabolisme lintas pertama", "Distribusi jaringan lemak", "Ikatan protein plasma"], correct: 1, explanation: "Obat oral melewati hepar via vena porta sebelum sirkulasi sistemik → first-pass metabolism." },
+      { q: "Waktu paruh (T½) adalah?", options: ["Waktu onset efek", "Waktu kadar berkurang setengahnya", "Waktu mencapai Cmax", "Durasi efek obat"], correct: 1, explanation: "T½ = waktu yang diperlukan agar kadar obat berkurang menjadi setengahnya." },
+      { q: "Enzim utama metabolisme fase I adalah?", options: ["UDP-glukuronil transferase", "CYP450", "N-acetyl transferase", "Sulfotransferase"], correct: 1, explanation: "Cytochrome P450 (CYP450) adalah enzim utama fase I (oksidasi)." },
+      { q: "Obat dengan Vd besar biasanya bersifat?", options: ["Hidrofilik", "Terikat protein kuat", "Lipofilik", "Ionik"], correct: 2, explanation: "Obat lipofilik mudah menembus membran sel → tersebar luas ke jaringan → Vd besar." },
+      { q: "Rute pemberian dengan onset paling cepat adalah?", options: ["Oral", "Intramuskular", "Intravena", "Transdermal"], correct: 2, explanation: "Intravena langsung masuk sirkulasi sistemik tanpa proses absorpsi → onset paling cepat." },
+      { q: "Menurut Paracelsus, yang membedakan obat dan racun adalah?", options: ["Sumber alam", "Dosis", "Bentuk sediaan", "Rute pemberian"], correct: 1, explanation: "'The dose alone causes a thing not to be poison.'" },
+      { q: "Agonis parsial adalah obat yang?", options: ["Memblokir reseptor total", "Menimbulkan respon maksimal", "Memblokir tempat pengikatan agonis penuh dengan efek parsial", "Tidak berikatan reseptor"], correct: 2, explanation: "Agonis parsial memblokir tempat pengikatan agonis penuh tetapi hanya menghasilkan efek parsial." },
+      { q: "Fase uji klinik untuk keamanan pertama kali pada manusia adalah?", options: ["Fase I", "Fase II", "Fase III", "Fase IV"], correct: 0, explanation: "Fase I: pengujian pertama pada manusia untuk keamanan (safety)." },
+      { q: "Indeks terapi yang tinggi menunjukkan obat?", options: ["Sangat toksik", "Sangat aman", "Tidak efektif", "Cepat diabsorpsi"], correct: 1, explanation: "Indeks terapi tinggi = jarak lebar antara dosis efektif dan dosis toksis → obat aman." },
+      { q: "Obat keras menurut Permenkes RI ditandai dengan huruf?", options: ["W", "G", "K", "P"], correct: 1, explanation: "Obat Keras = Gevaarlijk (G). Obat Bebas Terbatas = Waarschuwing (W)." },
+      { q: "Toleransi akut terhadap efedrin pada tekanan darah disebut?", options: ["Takifilaksis", "Toleransi silang", "Toleransi individual", "Toleransi spesies"], correct: 0, explanation: "Takifilaksis = toleransi yang terjadi dengan cepat setelah beberapa dosis (akut)." },
+      { q: "Konjugasi dengan glucuronic acid merupakan metabolisme?", options: ["Fase I", "Fase II", "Fase III", "Oksidasi"], correct: 1, explanation: "Glukuronidasi adalah reaksi konjugasi fase II oleh UDP-glukuronil transferase." },
+      { q: "Modifikasi pH urin dengan NaHCO3 untuk meningkatkan ekskresi obat disebut?", options: ["Forced acid diuresis", "Forced alkaline diuresis", "Osmotic diuresis", "Natural diuresis"], correct: 1, explanation: "Forced alkaline diuresis dengan NaHCO3 untuk keracunan salisilat, fenobarbital." },
+      { q: "Steady state concentration tercapai setelah?", options: ["1 x T½", "2 x T½", "4–5 x T½", "10 x T½"], correct: 2, explanation: "Steady state dicapai setelah 4–5 kali waktu paruh." },
+      { q: "Reseptor obat umumnya merupakan?", options: ["Lipid", "Karbohidrat", "Protein", "Asam nukleat"], correct: 2, explanation: "Reseptor adalah makromolekul target, umumnya protein (GPCR, ion channel, enzim, intracellular receptor)." },
+      { q: "Potensi obat ditentukan oleh?", options: ["Efek maksimal", "Dosis yang diperlukan untuk respon tertentu", "Lama kerja obat", "Ukuran molekul"], correct: 1, explanation: "Potensi = ukuran berapa banyak obat dibutuhkan untuk menghasilkan respon tertentu." },
+      { q: "Hipersensitif terhadap penisilin merupakan contoh?", options: ["Idiosinkrasi", "Alergi/hapten", "Toleransi", "Habituasi"], correct: 1, explanation: "Penisilin sebagai hapten memicu reaksi alergi tipe I (hipersensitif)." },
+      { q: "Metabolisme zero order terjadi ketika?", options: ["Fraksi tetap obat dimetabolisme per waktu", "Enzim mengalami kejenuhan", "Kadar obat rendah", "Obat tidak terikat protein"], correct: 1, explanation: "Zero order: kecepatan konstan karena enzim jenuh (jumlah konstan obat dimetabolisme per satuan waktu)." },
+      { q: "Pemberian obat sublingual menghindari?", options: ["Distribusi jaringan", "Metabolisme lintas pertama", "Ekskresi ginjal", "Ikatan protein"], correct: 1, explanation: "Sublingual/bukal bermuara ke vena cava superior → langsung sistemik, tanpa first-pass hepatic." },
+      { q: "Obat yang bekerja tanpa berikatan dengan reseptor adalah?", options: ["Antasida", "Beta blocker", "Opioid", "Asetilkolin"], correct: 0, explanation: "Antasida (NaHCO3) bekerja secara reaksi kimia langsung dengan asam lambung tanpa reseptor." }
+    ]
+  }
+];
+
+const flashcardsData = [
+  { id: "f1", category: "imun", front: "Apa itu imunitas?", back: "Kemampuan sistem imun memberikan respon terhadap patogen tertentu sehingga mencegah/menghentikan penyakit." },
+  { id: "f2", category: "imun", front: "Sebutkan 3 proses respon imun setelah infeksi!", back: "1) Imunitas alami (0–4 jam), 2) Imunitas awal (4–96 jam), 3) Imunitas adaptif (>96 jam)." },
+  { id: "f3", category: "imun", front: "Apa fungsi MHC Kelas I vs Kelas II?", back: "MHC I: semua sel bernukleus, presentasi antigen endogen. MHC II: sel imun, presentasi antigen eksogen." },
+  { id: "f4", category: "imun", front: "Sel apa yang menghasilkan antibodi?", back: "Sel plasma (diferensiasi dari sel B)." },
+  { id: "f5", category: "imun", front: "Apa perbedaan CD4 dan CD8?", back: "CD4 (T-helper) + MHC II → sitokin. CD8 (Cytotoxic) + MHC I → killer cell." },
+  { id: "f6", category: "imun", front: "Apa itu anafilaksis?", back: "Reaksi alergi berat akibat pelepasan histamin masif oleh sel mast, dipicu IgE." },
+  { id: "f7", category: "imun", front: "Pola reaktif limfadenopati paling umum?", back: "Follicular hyperplasia (aktivasi B-cell di germinal center)." },
+  { id: "f8", category: "imun", front: "Ciri khas granuloma TB?", back: "Caseous necrosis + Langhans giant cells + epithelioid macrophages." },
+  { id: "f9", category: "imun", front: "Apa itu emperipolesis?", back: "Fenomena di mana sel limfosit terlihat di dalam sitoplasma makrofag besar (khas Rosai-Dorfman)." },
+  { id: "f10", category: "imun", front: "Kapan biopsi KGB diindikasikan?", back: "Node tidak mengecil setelah 4–6 minggu atau belum normal dalam 8–12 minggu." },
+  { id: "f11", category: "mikro", front: "Gold standard pengambilan urine untuk kultur?", back: "Pungsi suprapubic (menghindari kontaminasi flora uretra)." },
+  { id: "f12", category: "mikro", front: "Medium transport untuk anaerob?", back: "Thioglikolat." },
+  { id: "f13", category: "mikro", front: "Pewarnaan untuk Mycobacterium?", back: "Acid-Fast Bacilli (AFB) / Ziehl-Neelsen." },
+  { id: "f14", category: "mikro", front: "Spesimen yang tidak boleh disimpan di lemari es?", back: "Cairan serebrospinal (CSF)." },
+  { id: "f15", category: "mikro", front: "Perbandingan darah:media kultur untuk dewasa?", back: "1:10, volume 10–20 ml." },
+  { id: "f16", category: "pato", front: "5 tanda kardinal inflamasi akut?", back: "Rubor, tumor, calor, dolor, functio laesa." },
+  { id: "f17", category: "pato", front: "Mediator utama vasodilatasi & permeabilitas awal?", back: "Histamin (dari mast cells & basofil)." },
+  { id: "f18", category: "pato", front: "Produk anti-inflamasi dari arachidonic acid?", back: "Lipoxins." },
+  { id: "f19", category: "pato", front: "Sel dominan inflamasi akut?", back: "Neutrofil." },
+  { id: "f20", category: "pato", front: "Sel dominan inflamasi kronik?", back: "Makrofag (plus limfosit & plasma cells)." },
+  { id: "f21", category: "pato", front: "Hallmark definitif malignancy?", back: "Metastasis." },
+  { id: "f22", category: "pato", front: "Gen 'Guardian of the Genome'?", back: "TP53." },
+  { id: "f23", category: "pato", front: "Efek metabolic switch pada kanker?", back: "Warburg effect (aerobic glycolysis)." },
+  { id: "f24", category: "pato", front: "Precursor lesion esophagus akibat reflux?", back: "Barrett esophagus." },
+  { id: "f25", category: "farmako", front: "Apa itu ADME?", back: "Absorpsi, Distribusi, Metabolisme, Ekskresi." },
+  { id: "f26", category: "farmako", front: "Bioavailabilitas IV?", back: "100% (tanpa first-pass metabolism)." },
+  { id: "f27", category: "farmako", front: "Waktu capai steady state?", back: "4–5 × waktu paruh (T½)." },
+  { id: "f28", category: "farmako", front: "Enzim utama fase I?", back: "Cytochrome P450 (CYP450)." },
+  { id: "f29", category: "farmako", front: "Menurut Paracelsus, yang membedakan obat & racun?", back: "Dosis." },
+  { id: "f30", category: "farmako", front: "Fase uji klinik untuk keamanan pertama kali?", back: "Fase I." }
+];
+
+// ===================== STATE =====================
+function getDefaultState() {
+  return {
+    currentPage: "dashboard",
+    selectedMaterialId: null,
+    selectedQuizId: null,
+    selectedExamId: null,
+    streak: 3,
+    totalCorrect: 0,
+    materialsProgress: {},
+    quizScores: {},
+    examHistory: [],
+    notes: {},
+    focusTime: 0,
+    activities: [
+      {id:"a1", type:"material", description:"Farmakokinetik — Selesai", time:"2 jam lalu"},
+      {id:"a2", type:"quiz", description:"Kuis Imunologi — 5/5 benar", time:"3 jam lalu"},
+      {id:"a3", type:"pomodoro", description:"Pomodoro — 25 menit", time:"5 jam lalu"}
+    ]
+  };
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem("medstudy-state-v2");
+    if (raw) return { ...getDefaultState(), ...JSON.parse(raw) };
+  } catch(e) {}
+  return getDefaultState();
+}
+
+let state = loadState();
+
+function saveState() {
+  localStorage.setItem("medstudy-state-v2", JSON.stringify(state));
+}
+
+// ===================== NAVIGATION =====================
+function navigate(page, params = {}) {
+  state.currentPage = page;
+  if (params.materialId) state.selectedMaterialId = params.materialId;
+  if (params.quizId) state.selectedQuizId = params.quizId;
+  if (params.examId) state.selectedExamId = params.examId;
+  saveState();
+  render();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function render() {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const pageEl = document.getElementById('page-' + state.currentPage);
+  if (pageEl) pageEl.classList.add('active');
+
+  document.querySelectorAll('[id^="nav-"]').forEach(el => {
+    const page = el.id.replace('nav-', '');
+    const underline = el.querySelector('.nav-underline');
+    if (page === state.currentPage || (page === 'materials' && state.currentPage === 'material-detail') || (page === 'quiz' && state.currentPage === 'quiz-run') || (page === 'exam' && state.currentPage === 'exam-run')) {
+      el.classList.remove('text-text-dim');
+      el.classList.add('text-text');
+      if (underline) { underline.style.opacity = '1'; underline.classList.add('nav-glow'); }
+    } else {
+      el.classList.add('text-text-dim');
+      el.classList.remove('text-text');
+      if (underline) { underline.style.opacity = '0'; underline.classList.remove('nav-glow'); }
+    }
+  });
+
+  if (state.currentPage === 'dashboard') renderDashboard();
+  if (state.currentPage === 'materials') renderMaterials();
+  if (state.currentPage === 'material-detail') renderMaterialDetail();
+  if (state.currentPage === 'quiz') renderQuizList();
+  if (state.currentPage === 'quiz-run') renderQuizRun();
+  if (state.currentPage === 'quiz-result') renderQuizResult();
+  if (state.currentPage === 'exam') renderExamList();
+  if (state.currentPage === 'exam-run') renderExamRun();
+  if (state.currentPage === 'exam-result') renderExamResult();
+  if (state.currentPage === 'flashcards') renderFlashcards();
+  if (state.currentPage === 'settings') renderSettings();
+}
+
+// ===================== DASHBOARD =====================
+function renderDashboard() {
+  document.getElementById('dash-streak').textContent = state.streak + ' hari';
+  document.getElementById('dash-correct').textContent = state.totalCorrect + ' soal';
+  document.getElementById('dash-focus').textContent = state.focusTime + ' menit';
+  const completed = Object.values(state.materialsProgress).filter(p => p >= 100).length;
+  document.getElementById('dash-progress').textContent = completed + '/' + materialsData.length;
+
+  const actContainer = document.getElementById('activity-list');
+  actContainer.innerHTML = state.activities.slice(0, 6).map(a => {
+    let icon = '';
+    if (a.type === 'material') icon = '<svg class="w-4 h-4 text-cyan" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>';
+    else if (a.type === 'quiz') icon = '<svg class="w-4 h-4 text-success" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>';
+    else if (a.type === 'pomodoro') icon = '<svg class="w-4 h-4 text-danger" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>';
+    else icon = '<svg class="w-4 h-4 text-warning" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>';
+    return `<div class="flex items-center gap-3 p-3 rounded-lg bg-surface/50 border border-cyan/10">
+      <div class="w-8 h-8 rounded-lg bg-cyan/10 flex items-center justify-center shrink-0">${icon}</div>
+      <div class="flex-1 min-w-0"><div class="text-sm text-text truncate">${a.description}</div><div class="text-xs text-text-dim">${a.time}</div></div>
+    </div>`;
+  }).join('');
+
+  const progContainer = document.getElementById('progress-list');
+  progContainer.innerHTML = materialsData.map(m => {
+    const prog = state.materialsProgress[m.id] || 0;
+    return `<div>
+      <div class="flex justify-between text-xs mb-1"><span class="text-text">${m.title.split(' — ')[0]}</span><span class="text-text-dim">${prog}%</span></div>
+      <div class="w-full h-1.5 bg-surface rounded-full overflow-hidden"><div class="h-full progress-bar rounded-full transition-all" style="width:${prog}%"></div></div>
+    </div>`;
+  }).join('');
+}
+
+// ===================== MATERIALS =====================
+function renderMaterials() {
+  const grid = document.getElementById('materials-grid');
+  grid.innerHTML = materialsData.map(m => {
+    const prog = state.materialsProgress[m.id] || 0;
+    const catColor = m.category === 'imun' ? 'text-cyan' : m.category === 'mikro' ? 'text-success' : m.category === 'pato' ? 'text-warning' : 'text-danger';
+    const catBg = m.category === 'imun' ? 'bg-cyan/20' : m.category === 'mikro' ? 'bg-success/20' : m.category === 'pato' ? 'bg-warning/20' : 'bg-danger/20';
+    const catLabel = m.category === 'imun' ? 'Imunologi' : m.category === 'mikro' ? 'Mikrobiologi' : m.category === 'pato' ? 'Patologi' : 'Farmakologi';
+    return `<div class="glass rounded-xl p-5 relative overflow-hidden shimmer cursor-pointer group" onclick="navigate('material-detail', {materialId:'${m.id}'})">
+      <div class="flex items-center gap-2 mb-3">
+        <span class="px-2 py-0.5 rounded-full text-[11px] font-medium ${catBg} ${catColor}">${catLabel}</span>
+      </div>
+      <h3 class="text-text font-semibold mb-1 group-hover:text-cyan transition-colors">${m.title}</h3>
+      <p class="text-text-dim text-sm mb-4 line-clamp-2">${m.description}</p>
+      <div class="flex items-center justify-between">
+        <div class="flex-1 mr-3"><div class="w-full h-1.5 bg-surface rounded-full overflow-hidden"><div class="h-full progress-bar rounded-full transition-all" style="width:${prog}%"></div></div></div>
+        <span class="text-xs text-text-dim">${prog}%</span>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderMaterialDetail() {
+  const m = materialsData.find(x => x.id === state.selectedMaterialId);
+  if (!m) { navigate('materials'); return; }
+  const container = document.getElementById('material-content');
+  const catColor = m.category === 'imun' ? 'text-cyan' : m.category === 'mikro' ? 'text-success' : m.category === 'pato' ? 'text-warning' : 'text-danger';
+  const catBg = m.category === 'imun' ? 'bg-cyan/20' : m.category === 'mikro' ? 'bg-success/20' : m.category === 'pato' ? 'bg-warning/20' : 'bg-danger/20';
+  const catLabel = m.category === 'imun' ? 'Imunologi' : m.category === 'mikro' ? 'Mikrobiologi' : m.category === 'pato' ? 'Patologi' : 'Farmakologi';
+  container.innerHTML = `
+    <div class="glass rounded-xl p-6 md:p-8 mb-6">
+      <div class="flex items-center gap-2 mb-3">
+        <span class="px-2 py-0.5 rounded-full text-[11px] font-medium ${catBg} ${catColor}">${catLabel}</span>
+      </div>
+      <h1 class="font-display text-2xl md:text-3xl text-text mb-4">${m.title}</h1>
+      <div class="prose prose-invert max-w-none text-text-dim leading-relaxed">${m.content}</div>
+      <div class="mt-6 flex gap-3 flex-wrap">
+        <button onclick="markMaterialComplete('${m.id}')" class="btn-primary px-5 py-2 rounded-lg text-sm">Tandai Selesai</button>
+        <button onclick="navigate('quiz', {quizId:'${m.id}'}); startQuiz('${m.id}');" class="px-5 py-2 rounded-lg border border-cyan/30 text-text hover:bg-cyan/10 transition-colors text-sm">Kerjakan Kuis</button>
+      </div>
+    </div>
+  `;
+  const note = state.notes[m.id] || '';
+  document.getElementById('note-textarea').value = note;
+}
+
+function markMaterialComplete(id) {
+  state.materialsProgress[id] = 100;
+  const m = materialsData.find(x => x.id === id);
+  addActivity('material', m.title.split(' — ')[0] + ' — Selesai');
+  saveState();
+  renderMaterialDetail();
+  renderDashboard();
+}
+
+function saveNote() {
+  const val = document.getElementById('note-textarea').value;
+  if (state.selectedMaterialId) {
+    state.notes[state.selectedMaterialId] = val;
+    saveState();
+    alert('Catatan disimpan!');
+  }
+}
+
+// ===================== QUIZ =====================
+let quizState = { questions: [], current: 0, correct: 0, answers: [], answered: [], quizId: null };
+
+function renderQuizList() {
+  const list = document.getElementById('quiz-list');
+  list.innerHTML = quizzesData.map(q => {
+    const score = state.quizScores[q.id];
+    const scoreText = score ? `<span class="text-success text-xs">${score.correct}/${score.total} benar</span>` : '<span class="text-text-dim text-xs">Belum dikerjakan</span>';
+    const catColor = q.category === 'imun' ? 'text-cyan' : q.category === 'mikro' ? 'text-success' : q.category === 'pato' ? 'text-warning' : 'text-danger';
+    const catBg = q.category === 'imun' ? 'bg-cyan/20' : q.category === 'mikro' ? 'bg-success/20' : q.category === 'pato' ? 'bg-warning/20' : 'bg-danger/20';
+    const catLabel = q.category === 'imun' ? 'Imunologi' : q.category === 'mikro' ? 'Mikrobiologi' : q.category === 'pato' ? 'Patologi' : 'Farmakologi';
+    return `<div class="glass rounded-xl p-5 cursor-pointer hover:border-cyan/50 transition-all" onclick="startQuiz('${q.id}')">
+      <div class="flex items-center justify-between mb-2">
+        <span class="px-2 py-0.5 rounded-full text-[11px] font-medium ${catBg} ${catColor}">${catLabel}</span>
+        ${scoreText}
+      </div>
+      <h3 class="text-text font-semibold mb-1">${q.title}</h3>
+      <p class="text-text-dim text-sm">${q.questions.length} soal pilihan ganda dengan penjelasan</p>
+    </div>`;
+  }).join('');
+}
+
+function startQuiz(id) {
+  const quiz = quizzesData.find(q => q.id === id);
+  if (!quiz) return;
+  quizState = { questions: quiz.questions, current: 0, correct: 0, answers: new Array(quiz.questions.length).fill(null), answered: new Array(quiz.questions.length).fill(false), quizId: id };
+  navigate('quiz-run');
+}
+
+function renderQuizRun() {
+  const q = quizState.questions[quizState.current];
+  const total = quizState.questions.length;
+  document.getElementById('quiz-current').textContent = quizState.current + 1;
+  document.getElementById('quiz-total').textContent = total;
+  document.getElementById('quiz-progress-bar').style.width = ((quizState.current / total) * 100) + '%';
+
+  const container = document.getElementById('quiz-question-container');
+  const explanationBox = document.getElementById('quiz-explanation');
+
+  const isAnswered = quizState.answered[quizState.current];
+  const selectedIdx = quizState.answers[quizState.current];
+
+  let optionsHtml = q.options.map((opt, i) => {
+    let btnClass = 'option-btn w-full text-left p-4 rounded-lg bg-surface/50 text-text text-sm flex items-center gap-3';
+    if (isAnswered) {
+      if (i === q.correct) btnClass += ' correct';
+      else if (i === selectedIdx) btnClass += ' wrong';
+      else btnClass += ' disabled';
+      btnClass += ' disabled';
+    }
+    return `<button onclick="answerQuiz(${i})" class="${btnClass}" data-idx="${i}">
+      <span class="w-7 h-7 rounded-full bg-cyan/20 text-cyan flex items-center justify-center text-xs font-semibold shrink-0">${String.fromCharCode(65+i)}</span>
+      <span>${opt}</span>
+    </button>`;
+  }).join('');
+
+  container.innerHTML = `
+    <div class="mb-6">
+      <h3 class="text-lg text-text font-medium leading-relaxed">${q.q}</h3>
+    </div>
+    <div class="space-y-3">${optionsHtml}</div>
+  `;
+
+  if (isAnswered) {
+    explanationBox.innerHTML = `<strong class="text-cyan">Penjelasan:</strong> ${q.explanation}`;
+    explanationBox.classList.remove('hidden');
+  } else {
+    explanationBox.classList.add('hidden');
+  }
+
+  updateQuizNavButtons();
+}
+
+function answerQuiz(idx) {
+  if (quizState.answered[quizState.current]) return;
+  const q = quizState.questions[quizState.current];
+  quizState.answers[quizState.current] = idx;
+  quizState.answered[quizState.current] = true;
+  if (idx === q.correct) quizState.correct++;
+  renderQuizRun();
+}
+
+function updateQuizNavButtons() {
+  const prevBtn = document.getElementById('quiz-prev-btn');
+  const nextBtn = document.getElementById('quiz-next-btn');
+  const finishBtn = document.getElementById('quiz-finish-btn');
+
+  prevBtn.disabled = quizState.current === 0;
+  prevBtn.classList.toggle('opacity-50', quizState.current === 0);
+  prevBtn.classList.toggle('cursor-not-allowed', quizState.current === 0);
+
+  const isLast = quizState.current === quizState.questions.length - 1;
+  const isAnswered = quizState.answered[quizState.current];
+
+  if (isLast) {
+    nextBtn.classList.add('hidden');
+    finishBtn.classList.remove('hidden');
+    finishBtn.disabled = !isAnswered;
+    finishBtn.classList.toggle('opacity-50', !isAnswered);
+    finishBtn.classList.toggle('cursor-not-allowed', !isAnswered);
+  } else {
+    nextBtn.classList.remove('hidden');
+    finishBtn.classList.add('hidden');
+    nextBtn.disabled = !isAnswered;
+    nextBtn.classList.toggle('opacity-50', !isAnswered);
+    nextBtn.classList.toggle('cursor-not-allowed', !isAnswered);
+  }
+}
+
+function prevQuizQuestion() {
+  if (quizState.current > 0) {
+    quizState.current--;
+    renderQuizRun();
+  }
+}
+
+function nextQuizQuestion() {
+  if (quizState.current < quizState.questions.length - 1 && quizState.answered[quizState.current]) {
+    quizState.current++;
+    renderQuizRun();
+  }
+}
+
+function finishQuizEarly() {
+  finishQuiz();
+}
+
+function finishQuiz() {
+  const total = quizState.questions.length;
+  const correct = quizState.correct;
+  state.quizScores[quizState.quizId] = { correct, total };
+  state.totalCorrect += correct;
+  const quiz = quizzesData.find(q => q.id === quizState.quizId);
+  addActivity('quiz', quiz.title + ' — ' + correct + '/' + total + ' benar');
+  saveState();
+  navigate('quiz-result');
+}
+
+function renderQuizResult() {
+  const total = quizState.questions.length;
+  const correct = quizState.correct;
+  document.getElementById('result-score').textContent = correct + '/' + total;
+  document.getElementById('result-percentage').textContent = Math.round((correct/total)*100) + '% benar';
+}
+
+function retryQuiz() {
+  startQuiz(quizState.quizId);
+}
+
+// ===================== EXAM =====================
+let examState = { questions: [], current: 0, correct: 0, answers: [], answered: [], examId: null, startTime: 0, timerInterval: null, timeLeft: 2400 };
+
+function renderExamList() {
+  const list = document.getElementById('exam-list');
+  list.innerHTML = examsData.map(e => {
+    const history = state.examHistory.filter(h => h.examId === e.id);
+    const last = history[0];
+    const scoreText = last ? `<span class="text-success text-xs">Terakhir: ${last.correct}/${last.total}</span>` : '<span class="text-text-dim text-xs">Belum dikerjakan</span>';
+    return `<div class="glass rounded-xl p-5 cursor-pointer hover:border-cyan/50 transition-all" onclick="startExam('${e.id}')">
+      <div class="flex items-center justify-between mb-2">
+        <span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-cyan/20 text-cyan">Ujian</span>
+        ${scoreText}
+      </div>
+      <h3 class="text-text font-semibold mb-1">${e.title}</h3>
+      <p class="text-text-dim text-sm">${e.description}</p>
+    </div>`;
+  }).join('');
+}
+
+function startExam(id) {
+  const exam = examsData.find(e => e.id === id);
+  if (!exam) return;
+  examState = { questions: exam.questions, current: 0, correct: 0, answers: new Array(exam.questions.length).fill(null), answered: new Array(exam.questions.length).fill(false), examId: id, startTime: Date.now(), timeLeft: 2400 };
+  navigate('exam-run');
+  startExamTimer();
+}
+
+function startExamTimer() {
+  if (examState.timerInterval) clearInterval(examState.timerInterval);
+  examState.timerInterval = setInterval(() => {
+    examState.timeLeft--;
+    const m = Math.floor(examState.timeLeft / 60);
+    const s = examState.timeLeft % 60;
+    const el = document.getElementById('exam-timer');
+    if (el) el.textContent = String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+    if (examState.timeLeft <= 0) { clearInterval(examState.timerInterval); finishExam(); }
+  }, 1000);
+}
+
+function renderExamRun() {
+  const q = examState.questions[examState.current];
+  const total = examState.questions.length;
+  document.getElementById('exam-current').textContent = examState.current + 1;
+  document.getElementById('exam-total').textContent = total;
+  document.getElementById('exam-progress-bar').style.width = ((examState.current / total) * 100) + '%';
+
+  const container = document.getElementById('exam-question-container');
+  const explanationBox = document.getElementById('exam-explanation');
+
+  const isAnswered = examState.answered[examState.current];
+
+  let optionsHtml = q.options.map((opt, i) => {
+    let btnClass = 'option-btn w-full text-left p-4 rounded-lg bg-surface/50 text-text text-sm flex items-center gap-3';
+    if (isAnswered) {
+      if (i === q.correct) btnClass += ' correct';
+      else if (i === examState.answers[examState.current]) btnClass += ' wrong';
+      else btnClass += ' disabled';
+      btnClass += ' disabled';
+    }
+    return `<button onclick="answerExam(${i})" class="${btnClass}" data-idx="${i}">
+      <span class="w-7 h-7 rounded-full bg-cyan/20 text-cyan flex items-center justify-center text-xs font-semibold shrink-0">${String.fromCharCode(65+i)}</span>
+      <span>${opt}</span>
+    </button>`;
+  }).join('');
+
+  container.innerHTML = `
+    <div class="mb-6">
+      <h3 class="text-lg text-text font-medium leading-relaxed">${q.q}</h3>
+    </div>
+    <div class="space-y-3">${optionsHtml}</div>
+  `;
+
+  if (isAnswered) {
+    explanationBox.innerHTML = `<strong class="text-cyan">Penjelasan:</strong> ${q.explanation}`;
+    explanationBox.classList.remove('hidden');
+  } else {
+    explanationBox.classList.add('hidden');
+  }
+
+  updateExamNavButtons();
+}
+
+function answerExam(idx) {
+  if (examState.answered[examState.current]) return;
+  const q = examState.questions[examState.current];
+  examState.answers[examState.current] = idx;
+  examState.answered[examState.current] = true;
+  if (idx === q.correct) examState.correct++;
+  renderExamRun();
+}
+
+function updateExamNavButtons() {
+  const prevBtn = document.getElementById('exam-prev-btn');
+  const nextBtn = document.getElementById('exam-next-btn');
+  const finishBtn = document.getElementById('exam-finish-btn');
+
+  prevBtn.disabled = examState.current === 0;
+  prevBtn.classList.toggle('opacity-50', examState.current === 0);
+  prevBtn.classList.toggle('cursor-not-allowed', examState.current === 0);
+
+  const isLast = examState.current === examState.questions.length - 1;
+  const isAnswered = examState.answered[examState.current];
+
+  if (isLast) {
+    nextBtn.classList.add('hidden');
+    finishBtn.classList.remove('hidden');
+    finishBtn.disabled = !isAnswered;
+    finishBtn.classList.toggle('opacity-50', !isAnswered);
+    finishBtn.classList.toggle('cursor-not-allowed', !isAnswered);
+  } else {
+    nextBtn.classList.remove('hidden');
+    finishBtn.classList.add('hidden');
+    nextBtn.disabled = !isAnswered;
+    nextBtn.classList.toggle('opacity-50', !isAnswered);
+    nextBtn.classList.toggle('cursor-not-allowed', !isAnswered);
+  }
+}
+
+function prevExamQuestion() {
+  if (examState.current > 0) {
+    examState.current--;
+    renderExamRun();
+  }
+}
+
+function nextExamQuestion() {
+  if (examState.current < examState.questions.length - 1 && examState.answered[examState.current]) {
+    examState.current++;
+    renderExamRun();
+  }
+}
+
+function finishExamEarly() {
+  finishExam();
+}
+
+function finishExam() {
+  if (examState.timerInterval) clearInterval(examState.timerInterval);
+  const total = examState.questions.length;
+  const correct = examState.correct;
+  const timeUsed = Math.floor((Date.now() - examState.startTime) / 60000);
+  state.examHistory.unshift({ examId: examState.examId, correct, total, time: timeUsed, date: new Date().toISOString() });
+  state.totalCorrect += correct;
+  addActivity('exam', 'Ujian — ' + correct + '/' + total + ' benar');
+  saveState();
+  navigate('exam-result');
+}
+
+function renderExamResult() {
+  const total = examState.questions.length;
+  const correct = examState.correct;
+  const timeUsed = Math.floor((Date.now() - examState.startTime) / 60000);
+  document.getElementById('exam-result-score').textContent = correct + '/' + total;
+  document.getElementById('exam-result-percentage').textContent = Math.round((correct/total)*100) + '% benar';
+  document.getElementById('exam-result-time').textContent = 'Waktu: ' + timeUsed + ' menit';
+}
+
+function retryExam() {
+  startExam(examState.examId);
+}
+
+// ===================== FLASHCARDS =====================
+function renderFlashcards(filter = 'all') {
+  const grid = document.getElementById('flashcards-grid');
+  const cards = filter === 'all' ? flashcardsData : flashcardsData.filter(f => f.category === filter);
+  grid.innerHTML = cards.map(f => `
+    <div class="flip-card h-48 cursor-pointer group" onclick="this.classList.toggle('flipped')">
+      <div class="flip-card-inner relative w-full h-full">
+        <div class="flip-card-front glass rounded-xl p-5 flex flex-col items-center justify-center text-center absolute inset-0">
+          <div class="text-xs text-cyan mb-2 uppercase tracking-wider">${f.category === 'imun' ? 'Imunologi' : f.category === 'mikro' ? 'Mikrobiologi' : f.category === 'pato' ? 'Patologi' : 'Farmakologi'}</div>
+          <p class="text-text font-medium">${f.front}</p>
+          <div class="mt-3 text-[10px] text-text-dim">Klik untuk membalik</div>
+        </div>
+        <div class="flip-card-back glass rounded-xl p-5 flex flex-col items-center justify-center text-center absolute inset-0 border-cyan/40">
+          <div class="text-xs text-success mb-2 uppercase tracking-wider">Jawaban</div>
+          <p class="text-text">${f.back}</p>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterFlashcards(cat) {
+  renderFlashcards(cat);
+  const labels = { all: 'semua', imun: 'imunologi', mikro: 'mikrobiologi', pato: 'patologi', farmako: 'farmakologi' };
+  document.querySelectorAll('#flashcard-filters button').forEach(b => {
+    const txt = b.textContent.trim().toLowerCase();
+    if (txt === labels[cat]) {
+      b.className = 'px-4 py-1.5 rounded-full text-sm border border-cyan/30 bg-cyan/20 text-text';
+    } else {
+      b.className = 'px-4 py-1.5 rounded-full text-sm border border-cyan/20 text-text-dim hover:bg-cyan/10 transition-colors';
+    }
+  });
+}
+
+// ===================== POMODORO =====================
+let pomodoroInterval = null;
+let pomodoroTime = 1500;
+let pomodoroRunning = false;
+
+function startPomodoro() {
+  navigate('dashboard');
+  setTimeout(() => {
+    const display = document.getElementById('pomodoro-display');
+    if (display) display.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }, 100);
+}
+
+function togglePomodoro() {
+  const btn = document.getElementById('pomodoro-btn');
+  if (pomodoroRunning) {
+    clearInterval(pomodoroInterval);
+    pomodoroRunning = false;
+    btn.textContent = 'Mulai';
+  } else {
+    pomodoroRunning = true;
+    btn.textContent = 'Jeda';
+    pomodoroInterval = setInterval(() => {
+      pomodoroTime--;
+      updatePomodoroDisplay();
+      if (pomodoroTime <= 0) {
+        clearInterval(pomodoroInterval);
+        pomodoroRunning = false;
+        btn.textContent = 'Mulai';
+        state.focusTime += 25;
+        addActivity('pomodoro', 'Pomodoro — 25 menit');
+        saveState();
+        alert('Sesi Pomodoro selesai!');
+        resetPomodoro();
+      }
+    }, 1000);
+  }
+}
+
+function resetPomodoro() {
+  clearInterval(pomodoroInterval);
+  pomodoroRunning = false;
+  pomodoroTime = 1500;
+  updatePomodoroDisplay();
+  const btn = document.getElementById('pomodoro-btn');
+  if (btn) btn.textContent = 'Mulai';
+}
+
+function updatePomodoroDisplay() {
+  const m = Math.floor(pomodoroTime / 60);
+  const s = pomodoroTime % 60;
+  const el = document.getElementById('pomodoro-display');
+  if (el) el.textContent = String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+}
+
+// ===================== SETTINGS & UTILS =====================
+function renderSettings() {
+  document.getElementById('settings-flashcount').textContent = flashcardsData.length;
+}
+
+function resetData() {
+  if (confirm('Yakin ingin menghapus semua data? Tindakan ini tidak bisa dibatalkan.')) {
+    localStorage.removeItem('medstudy-state-v2');
+    state = getDefaultState();
+    saveState();
+    render();
+    alert('Data berhasil direset.');
+  }
+}
+
+function addActivity(type, description) {
+  const times = ['Baru saja', '1 menit lalu', '2 menit lalu', '5 menit lalu'];
+  const time = times[Math.floor(Math.random() * times.length)];
+  state.activities.unshift({ id: 'a' + Date.now(), type, description, time });
+  if (state.activities.length > 20) state.activities.pop();
+  saveState();
+}
+
+// ===================== INIT =====================
+document.addEventListener('DOMContentLoaded', () => {
+  render();
+});
+</script>
+</body>
+</html>
